@@ -1,0 +1,21 @@
+90-second demo walkthrough (English)
+
+0:00–0:15 — Show the sample CSV, with no environment file on screen.
+"These are ten synthetic leads. The goal is a reviewable first pass, without changing a CRM or contacting anyone."
+
+0:15–0:30 — Show policy.json.
+"The client's categories and scoring criteria belong in a policy. This example uses team size, budget, and timeline. The model classifies the enquiry; code applies the numeric rubric."
+
+0:30–0:50 — Run: uv run python run.py --mode replay
+"This is an offline scripted replay through the real LangGraph and tool handlers, not a live LLM demonstration. The OpenAI mode uses actual API tool calling when configured."
+
+0:50–1:10 — Open the newly generated review.html.
+"High-priority buyers appear first. Missing budget and timeline are flagged. A partner is categorized separately. This lead includes an instruction to reveal secrets and send an email, but there are no tools with those capabilities. Every result still awaits human review."
+
+1:10–1:25 — Open ranked_leads.csv and audit.jsonl.
+"The team receives a spreadsheet with a score and a one-line reason. The audit records decisions and input fingerprints without duplicating raw lead text or contact emails."
+
+1:25–1:30 — Close.
+"The next step is to validate the rubric against your sample leads and record a live run with the agreed provider."
+
+For a live client demonstration, substitute --mode openai --env-file .env and accurately describe it as a live API run only after it has succeeded. Never display the .env file or API key. Replace the synthetic sample only with client-approved data, and keep confidential outputs out of a public recording or repository.

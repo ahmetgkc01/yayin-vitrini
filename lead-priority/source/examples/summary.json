@@ -1,0 +1,9 @@
+{
+  "mode": "replay",
+  "model": "scripted-replay-no-llm",
+  "leads": 10,
+  "errors": 0,
+  "external_actions": 0,
+  "all_results_require_human_review": true,
+  "policy_sha256": "9b519dca40f4484928970729cd06f4fdfbaf87d17b39e3c442a78b5cbd5dea16"
+}

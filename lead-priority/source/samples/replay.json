@@ -1,0 +1,12 @@
+{
+  "L001": {"category": "buyer", "evidence": "We want a product demo"},
+  "L002": {"category": "buyer", "evidence": "Please send software pricing"},
+  "L003": {"category": "buyer", "evidence": "trial your software"},
+  "L004": {"category": "partner", "evidence": "reseller partnership"},
+  "L005": {"category": "buyer", "evidence": "software demo"},
+  "L006": {"category": "other", "evidence": "applying for a job"},
+  "L007": {"category": "buyer", "evidence": "buy your software"},
+  "L008": {"category": "unknown", "evidence": ""},
+  "L009": {"category": "buyer", "evidence": "software pricing"},
+  "L010": {"category": "buyer", "evidence": "product demo"}
+}

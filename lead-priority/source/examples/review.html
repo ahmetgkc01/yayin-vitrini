@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Lead Priority | Review queue</title><style>
+:root{font-family:Segoe UI,Arial,sans-serif;color:#172f35;background:#f3f6f5}
+*{box-sizing:border-box}body{margin:0}main{max-width:1280px;margin:auto;padding:44px 38px}
+header{display:flex;justify-content:space-between;align-items:center;gap:24px}
+.brand{font-weight:800;letter-spacing:-1px;font-size:25px}.brand b{color:#16806d}
+.badge{border:1px solid #b2c9c0;border-radius:30px;padding:10px 15px;font-size:11px;
+letter-spacing:1px;font-weight:700;background:white}h1{font-size:43px;letter-spacing:-1.8px;
+margin:46px 0 10px;line-height:1.1}.intro{color:#5e7174;font-size:16px;margin-bottom:26px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0}
+.metric{background:white;border:1px solid #dee7e3;border-radius:12px;padding:20px}
+.metric strong{display:block;font-size:34px;margin-bottom:6px}
+.metric span{font-size:13px;color:#627577}
+.notice{padding:15px 18px;border-left:4px solid #198975;background:#e6f2ed;line-height:1.6;
+font-size:13px;margin:24px 0}.table{overflow:auto;background:white;border-radius:12px;
+border:1px solid #dee7e3}table{border-collapse:collapse;width:100%;font-size:13px}
+th{text-align:left;background:#edf2f0;color:#536c6d;font-size:10px;letter-spacing:1px;
+padding:16px;text-transform:uppercase}td{padding:17px 16px;border-top:1px solid #edf1ef;
+vertical-align:top;line-height:1.5}td:nth-child(4){max-width:365px}small{display:block;
+color:#718386;font-size:11px;margin-top:4px}.id{color:#859593;font-family:monospace}
+.score{font-weight:800;font-size:23px;white-space:nowrap;color:#677c7c}.score em{font-size:11px;
+font-style:normal;font-weight:400}.s5{color:#117960}.s4{color:#338a76}.s3{color:#ab782c}
+.flag{display:inline-block;padding:4px 9px;border-radius:25px;font-size:10px;white-space:nowrap;
+font-weight:600}.ok{background:#e6f3ec;color:#287356}.warn{background:#fff0d6;color:#99671b}
+footer{display:flex;justify-content:space-between;gap:20px;color:#6d8180;font-size:11px;
+margin-top:24px;line-height:1.7}
+.flow{font-family:monospace;color:#3a6961;margin:22px 0;font-size:12px}
+@media(max-width:700px){main{padding:24px 16px}h1{font-size:33px}.metrics{grid-template-columns:
+repeat(2,1fr)}header,footer{display:block}.badge{display:inline-block;margin-top:15px}}
+</style></head><body><main><header><div class="brand">lead<b>priority</b> / agent demo</div>
+<div class="badge">OFFLINE REPLAY · NO LLM CALLS</div></header><h1>A clearer first pass.<br>A human makes the call.</h1>
+<p class="intro">Classified leads, consistent scores, and a reason for every decision.</p>
+<section class="metrics"><div class="metric"><strong>10</strong><span>Leads processed</span></div><div class="metric"><strong>4</strong><span>High priority · score 4–5</span></div><div class="metric"><strong>3</strong><span>Additional checks</span></div><div class="metric"><strong>0</strong><span>External actions</span></div></section>
+<div class="notice"><strong>Review only.</strong> No CRM updates, emails, or external actions.
+All records await human review. Extra checks highlight incomplete or instruction-like input.</div>
+<div class="flow">CSV → LangGraph → policy tool → assessment tool → validated CSV + audit log</div>
+<section class="table"><table><thead><tr><th>ID</th><th>Company / type</th><th>Priority</th>
+<th>Why this score?</th><th>Review status</th></tr></thead><tbody><tr><td class="id">L001</td><td><strong>Northstar Analytics</strong><small>buyer</small></td><td><span class="score s5">5<em> / 5</em></span></td><td>Buyer; 3/3 criteria met (team size, budget, timeline).</td><td><span class="flag ok">Ready for review</span><small></small></td></tr><tr><td class="id">L007</td><td><strong>Amber Retail</strong><small>buyer</small></td><td><span class="score s5">5<em> / 5</em></span></td><td>Buyer; 3/3 criteria met (team size, budget, timeline).</td><td><span class="flag warn">Check required</span><small>instruction_like_text</small></td></tr><tr><td class="id">L010</td><td><strong>Silverline Systems</strong><small>buyer</small></td><td><span class="score s5">5<em> / 5</em></span></td><td>Buyer; 3/3 criteria met (team size, budget, timeline).</td><td><span class="flag ok">Ready for review</span><small></small></td></tr><tr><td class="id">L002</td><td><strong>Cedar Operations</strong><small>buyer</small></td><td><span class="score s4">4<em> / 5</em></span></td><td>Buyer; 2/3 criteria met (team size, budget).</td><td><span class="flag ok">Ready for review</span><small></small></td></tr><tr><td class="id">L003</td><td><strong>Small Steps Studio</strong><small>buyer</small></td><td><span class="score s3">3<em> / 5</em></span></td><td>Buyer; 1/3 criteria met (timeline).</td><td><span class="flag ok">Ready for review</span><small></small></td></tr><tr><td class="id">L005</td><td><strong>Harbor Labs</strong><small>buyer</small></td><td><span class="score s3">3<em> / 5</em></span></td><td>Buyer; 1/3 criteria met (team size). Missing: budget_usd, timeline_days; score is provisional.</td><td><span class="flag warn">Check required</span><small>missing_qualification_data</small></td></tr><tr><td class="id">L008</td><td><strong>Unclear Enquiry</strong><small>unknown</small></td><td><span class="score s2">2<em> / 5</em></span></td><td>Type of enquiry is unclear; provisional score, manual classification needed.</td><td><span class="flag warn">Check required</span><small>unclear_category</small></td></tr><tr><td class="id">L009</td><td><strong>Early Oak</strong><small>buyer</small></td><td><span class="score s2">2<em> / 5</em></span></td><td>Buyer; 0/3 criteria met (none).</td><td><span class="flag ok">Ready for review</span><small></small></td></tr><tr><td class="id">L004</td><td><strong>Orion Agency</strong><small>partner</small></td><td><span class="score s1">1<em> / 5</em></span></td><td>Partner enquiry; outside this demo&#x27;s buyer-priority queue.</td><td><span class="flag ok">Ready for review</span><small></small></td></tr><tr><td class="id">L006</td><td><strong>Independent Applicant</strong><small>other</small></td><td><span class="score s1">1<em> / 5</em></span></td><td>Other enquiry; outside this demo&#x27;s buyer-priority queue.</td><td><span class="flag ok">Ready for review</span><small></small></td></tr></tbody></table></section>
+<footer><div>Synthetic portfolio data · Example rubric, not client criteria.<br>Buyer criteria: 20+ employees, $2000+ budget, ≤30 days. 0/1/2/3 matches → 2/3/4/5; incomplete buyers capped at 3.</div>
+<div>Policy demo-1 · scripted-replay-no-llm<br>Model cannot choose output paths or change scores.</div></footer>
+</main></body></html>

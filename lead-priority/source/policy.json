@@ -1,0 +1,15 @@
+{
+  "version": "demo-1",
+  "description": "Illustrative B2B SaaS sales rubric, not the client's actual criteria.",
+  "categories": {
+    "buyer": "An explicit request to buy, trial, demo, or price our software.",
+    "partner": "An explicit reseller, referral, integration, or partnership request.",
+    "other": "An unrelated request such as a job application or unsolicited promotion.",
+    "unknown": "Insufficient evidence to determine the type of enquiry."
+  },
+  "thresholds": {"employees_min": 20, "budget_usd_min": 2000, "timeline_days_max": 30},
+  "buyer_scores_by_matches": {"0": 2, "1": 3, "2": 4, "3": 5},
+  "non_buyer_score": 1,
+  "incomplete_buyer_score_cap": 3,
+  "unknown_score": 2
+}

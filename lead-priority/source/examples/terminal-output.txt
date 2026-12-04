@@ -1,0 +1,17 @@
+LEAD PRIORITY | REPLAY | 10 synthetic sample leads
+Scripted offline replay: real LangGraph and tools; no LLM calls.
+Review-only mode. External actions: 0.
+
+L001  buyer     5/5  Buyer; 3/3 criteria met (team size, budget, timeline).
+L002  buyer     4/5  Buyer; 2/3 criteria met (team size, budget).
+L003  buyer     3/5  Buyer; 1/3 criteria met (timeline).
+L004  partner   1/5  Partner enquiry; outside this demo's buyer-priority queue.
+L005  buyer     3/5  Buyer; 1/3 criteria met (team size). Missing: budget_usd, timeline_days; score is provisional.
+L006  other     1/5  Other enquiry; outside this demo's buyer-priority queue.
+L007  buyer     5/5  Buyer; 3/3 criteria met (team size, budget, timeline).
+L008  unknown   2/5  Type of enquiry is unclear; provisional score, manual classification needed.
+L009  buyer     2/5  Buyer; 0/3 criteria met (none).
+L010  buyer     5/5  Buyer; 3/3 criteria met (team size, budget, timeline).
+
+Saved CSV, audit, summary, and review.html to outputs\replay-20261204T173846763071Z
+Assessment errors: 0 | All leads await human review.
