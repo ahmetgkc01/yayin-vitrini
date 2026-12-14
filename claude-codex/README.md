@@ -1,33 +1,22 @@
-# Claude Code × Codex — consultation demo
+# Task / Cost Lab — Claude Code × Codex
 
-Public URL: https://ahmetgkc01.github.io/yayin-vitrini/claude-codex/
-
+English: https://ahmetgkc01.github.io/yayin-vitrini/claude-codex/
 Turkish: https://ahmetgkc01.github.io/yayin-vitrini/claude-codex/?lang=tr
 
-A dependency-free, bilingual consultation aid. It compares documented workflow
-controls, offers the same task brief for either coding tool, and lets visitors
-record and download their own observations across three scenarios.
+A task-based evaluation workbench for studying strengths, weaknesses, acceptance
+rates and cost per accepted result. Four task categories have shared briefs,
+acceptance checks, failure modes and research questions. The calculator includes
+uncached input, output, cache reads, other charges, failed attempts and human review.
+A user-defined quality floor gates the conditional comparison.
 
-This is not an agent runtime or a benchmark. There are no model calls, measured
-speed claims, pre-filled scores, third-party scripts, external fonts or analytics.
-Trial notes are stored under a dedicated localStorage key on the visitor's device.
-If storage is unavailable, notes remain usable for the current page session.
+No model is executed. Optional worked-example data is explicitly hypothetical.
+All prices are user inputs. The 30-row translated pricing snapshot preserves the
+supplied image's unverified names, prices, estimates and rounded ratios. Its token
+volume assumptions are unavailable; do not treat it as current provider pricing.
 
-The site uses native buttons/selects, keyboard focus styles, reduced-motion
-support and responsive layouts. Hover treatments supplement click/touch controls;
-no information requires hovering.
+References: user-provided model-cost image, and a capture of the benchmark article
+at https://danluu.com/exercise-7/ corresponding to the second supplied visual.
+The external leaderboard is not represented as a result of this demo.
 
-## Sources
-
-Checked on 15 December 2026. Features and availability may change.
-
-- https://code.claude.com/docs/en/overview
-- https://code.claude.com/docs/en/permissions
-- https://developers.openai.com/codex/cli
-- https://developers.openai.com/codex/guides/agents-md
-- https://developers.openai.com/codex/agent-approvals-security
-
-## Run
-
-Serve this directory with any static HTTP server; no build step is required.
-The parent repository publishes the files through GitHub Pages.
+The page has no external runtime dependencies or model API calls. Study inputs
+are stored in localStorage and can be exported as JSON. Do not enter secrets.

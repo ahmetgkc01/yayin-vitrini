@@ -1,412 +1,51 @@
+
 "use strict";
-
-const COPY = {
-  en: {
-    skip: "Skip to content", navCompare: "Compare", navTrial: "Try a task",
-    eyebrow: "CLAUDE CODE × CODEX · A CONSULTATION DEMO",
-    heroLine1: "Same project.", heroLine2: "A better way to choose.",
-    heroIntro: "Start with the work you need to finish. Compare the workflows, try one shared brief, then judge the code you actually get.",
-    heroCta: "Find your starting point", heroSecondary: "The 30-minute plan",
-    demoNote: "Interactive guide, not a live benchmark. This page does not run either coding agent.",
-    sessionLabel: "A USEFUL CONVERSATION", sessionTitle: "Leave with a next step.",
-    sessionIntro: "A focused consultation built around your repo, experience and constraints.",
-    step1Title: "Understand the project", step1: "What are you building, and what is getting in the way?",
-    step2Title: "Compare one real task", step2: "Review context, edits, tests and the intervention each run needs.",
-    step3Title: "Choose the next experiment", step3: "Agree on a starting tool, a useful prompt and a way to check the result.",
-    sessionBottom: "A decision for your project. No universal winner.",
-    section1: "01 / START WITH THE TASK", compareTitle: "What are you working on?",
-    compareAside: "Choose a scenario. The brief and review checks change with it.",
-    section2: "02 / KNOW WHAT CHANGES", workflowTitle: "Different controls. Shared responsibilities.",
-    tableArea: "In practice", tableNote: "These are documented capabilities, not measured performance differences. Availability depends on your version, plan and environment.",
-    section3: "03 / MAKE IT A FAIR TRIAL", trialTitle: "One brief. Two separate runs.",
-    copyPrompt: "Copy shared brief", promptLabel: "PASTE INTO EITHER TOOL",
-    promptFootnote: "Start both runs from the same commit in separate checkouts. Keep the requirements, available tools and review time comparable.",
-    tipsTitle: "Before you press enter",
-    tip1: "Use a small repo with synthetic data and a working baseline.",
-    tip2: "Record the model, tool version, permission settings and any help you give.",
-    tip3: "Inspect the diff and test the behavior yourself. A confident summary is not a passing test.",
-    tipBottom: "Need a cost comparison? Record actual usage and your own review time. Subscription prices alone will not tell you the cost of finishing the task.",
-    section4: "04 / KEEP THE EVIDENCE", reviewTitle: "Your results belong here.",
-    storageLocal: "Saved in this browser only", storageTemporary: "Temporary notes · browser storage unavailable",
-    reviewIntro: "After trying the brief, mark each check and add your notes. There are no pre-filled scores. Each scenario keeps its own results.",
-    reviewCheck: "What to check", exportNotes: "Download trial notes", resetNotes: "Clear this scenario",
-    privacyNote: "Notes stay on your device. Avoid entering passwords or private project data.",
-    closingEyebrow: "THE POINT OF THE COMPARISON", closingTitle: "Choose the workflow you can trust and maintain.",
-    closingText: "Both tools can help you build. The useful question is how much correct, reviewable work each one gets done in your project—and how much help it needs along the way.",
-    footerAuthor: "Python · AI applications · full-stack development", sourceTitle: "OFFICIAL READING",
-    claudePermissions: "Claude permissions ↗", codexControls: "Codex controls ↗",
-    footerNote: "Independent portfolio demo. Not affiliated with Anthropic or OpenAI.", verified: "Documentation checked 15 December 2026.",
-    good: "What you can use", watch: "What to check first", angle: "A practical starting point",
-    configLabel: "Model / version / setup", configPlaceholder: "e.g. model, CLI version, permissions",
-    timeLabel: "Minutes", notesLabel: "What happened?", notesPlaceholder: "What worked, what failed, and what help did you give?",
-    notTried: "Not tried", pass: "Pass", partial: "Needs work", fail: "Fail",
-    emptyResult: "No verdict yet. Try the brief, then record what you observed.",
-    progressResult: (n) => `${n} of 10 checks reviewed. Finish both columns before drawing a conclusion.`,
-    completeResult: (c, x) => `All checks reviewed · Claude Code: ${c}/5 passed · Codex: ${x}/5 passed. This records your trial, not a general ranking. Read the notes before choosing.`,
-    copied: "Shared brief copied.", copyFailed: "Copy is unavailable. Select and copy the brief above.",
-    downloaded: "Trial notes downloaded.", resetDone: "This scenario has been cleared.",
-    exportTitle: "Claude Code × Codex — trial notes", scenario: "Scenario", brief: "Shared brief", checks: "Review checks", noEntry: "Not recorded",
-    exportDisclaimer: "User-entered observations. This demo does not run models or supply benchmark results.",
-    exportSource: "Official references", observed: "Notes", downloadError: "Download is unavailable in this browser. Your notes are still visible here.",
-    navLabel: "Main navigation", scenarioLabel: "Project scenario", workflowLabel: "Workflow comparison", resultsLabel: "Trial results",
-  },
-  tr: {
-    skip: "İçeriğe geç", navCompare: "Karşılaştır", navTrial: "Bir görev dene",
-    eyebrow: "CLAUDE CODE × CODEX · DANIŞMANLIK DEMOSU",
-    heroLine1: "Aynı proje.", heroLine2: "Daha bilinçli bir seçim.",
-    heroIntro: "Önce bitirmek istediğin işe bak. Çalışma biçimlerini karşılaştır, aynı görevi iki araçta dene ve ortaya çıkan kodu değerlendir.",
-    heroCta: "Başlangıç noktanı seç", heroSecondary: "30 dakikalık plan",
-    demoNote: "Bu bir etkileşimli rehber; canlı performans testi değil. Sayfa, iki kodlama ajanını da çalıştırmaz.",
-    sessionLabel: "SOMUT BİR GÖRÜŞME", sessionTitle: "Sonraki adımın belli olsun.",
-    sessionIntro: "Projeye, deneyimine ve çalışma koşullarına odaklanan kısa bir danışmanlık.",
-    step1Title: "Projeyi anlayalım", step1: "Ne geliştiriyorsun, hangi noktada zorlanıyorsun?",
-    step2Title: "Tek bir görevi karşılaştıralım", step2: "Bağlamı, değişiklikleri, testleri ve gereken insan müdahalesini inceleyelim.",
-    step3Title: "Sonraki denemeyi seçelim", step3: "Başlangıç aracını, işe yarayan talimatı ve sonucu nasıl kontrol edeceğini belirleyelim.",
-    sessionBottom: "Karar senin projen için. Her işe uyan bir kazanan yok.",
-    section1: "01 / ÖNCE GÖREVİ SEÇ", compareTitle: "Ne üzerinde çalışıyorsun?",
-    compareAside: "Bir senaryo seç. Görev metni ve kontrol listesi buna göre değişsin.",
-    section2: "02 / FARKLARI ANLA", workflowTitle: "Kontroller farklı. Sorumluluk ortak.",
-    tableArea: "Çalışırken", tableNote: "Bunlar belgelenmiş özellikler; ölçülmüş performans farkları değil. Kullanılabilirlik sürüme, plana ve çalışma ortamına bağlıdır.",
-    section3: "03 / ADİL BİR DENEME YAP", trialTitle: "Tek görev. İki ayrı deneme.",
-    copyPrompt: "Ortak görev metnini kopyala", promptLabel: "İKİ ARAÇTA DA KULLAN",
-    promptFootnote: "Aynı commit'ten iki ayrı çalışma kopyası aç. Gereksinimleri, araç erişimini ve değerlendirme süresini karşılaştırılabilir tut.",
-    tipsTitle: "Başlamadan önce",
-    tip1: "Sentetik verilerle çalışan, başlangıç testleri geçen küçük bir repo kullan.",
-    tip2: "Modeli, araç sürümünü, izin ayarlarını ve verdiğin ek yardımı kaydet.",
-    tip3: "Değişiklikleri incele ve davranışı kendin dene. İkna edici bir özet, geçen test demek değil.",
-    tipBottom: "Maliyeti mi karşılaştırıyorsun? Gerçek kullanımı ve kendi inceleme süreni kaydet. Abonelik fiyatı tek başına işi bitirme maliyetini göstermez.",
-    section4: "04 / SONUÇLARI KAYDET", reviewTitle: "Kendi sonuçlarını buraya yaz.",
-    storageLocal: "Yalnızca bu tarayıcıda saklanır", storageTemporary: "Geçici notlar · tarayıcı kaydı kullanılamıyor",
-    reviewIntro: "Görevi denedikten sonra kontrolleri işaretle ve notlarını ekle. Hazır puan yok. Her senaryonun sonuçları ayrı tutulur.",
-    reviewCheck: "Kontrol edilecek davranış", exportNotes: "Deneme notlarını indir", resetNotes: "Bu senaryoyu temizle",
-    privacyNote: "Notlar cihazında kalır. Şifre veya gizli proje bilgisi yazma.",
-    closingEyebrow: "KARŞILAŞTIRMANIN AMACI", closingTitle: "Güvenebildiğin ve sürdürebildiğin çalışma biçimini seç.",
-    closingText: "İki araç da geliştirmeye yardımcı olabilir. Asıl bakılacak şey, senin projende ne kadar doğru ve incelenebilir iş çıkardıkları; bunu yaparken senden ne kadar yardım istedikleri.",
-    footerAuthor: "Python · AI uygulamaları · full-stack geliştirme", sourceTitle: "RESMÎ KAYNAKLAR",
-    claudePermissions: "Claude izinleri ↗", codexControls: "Codex kontrolleri ↗",
-    footerNote: "Bağımsız portföy demosu. Anthropic veya OpenAI ile bağlantılı değildir.", verified: "Belgeler 15 Aralık 2026'da kontrol edildi.",
-    good: "Yararlanabileceğin özellik", watch: "Önce neyi kontrol etmelisin?", angle: "Uygulanabilir bir başlangıç",
-    configLabel: "Model / sürüm / ortam", configPlaceholder: "Örn. model, CLI sürümü ve izinler",
-    timeLabel: "Dakika", notesLabel: "Ne oldu?", notesPlaceholder: "Ne çalıştı, ne bozuldu, nerede yardım ettin?",
-    notTried: "Denenmedi", pass: "Geçti", partial: "Eksik var", fail: "Başarısız",
-    emptyResult: "Henüz sonuç yok. Görevi dene, ardından gözlemlediklerini kaydet.",
-    progressResult: (n) => `10 kontrolün ${n} tanesi değerlendirildi. Sonuca varmadan iki sütunu da tamamla.`,
-    completeResult: (c, x) => `Tüm kontroller değerlendirildi · Claude Code: ${c}/5 geçti · Codex: ${x}/5 geçti. Bu, senin denemenin kaydı; genel bir sıralama değil. Seçim yapmadan notlara da bak.`,
-    copied: "Ortak görev metni kopyalandı.", copyFailed: "Kopyalama kullanılamıyor. Yukarıdaki metni seçip kopyalayabilirsin.",
-    downloaded: "Deneme notları indirildi.", resetDone: "Bu senaryonun kayıtları temizlendi.",
-    exportTitle: "Claude Code × Codex — deneme notları", scenario: "Senaryo", brief: "Ortak görev", checks: "Değerlendirme kontrolleri", noEntry: "Kaydedilmedi",
-    exportDisclaimer: "Kullanıcının girdiği gözlemler. Bu demo model çalıştırmaz veya hazır performans sonucu sunmaz.",
-    exportSource: "Resmî kaynaklar", observed: "Notlar", downloadError: "Bu tarayıcıda indirme kullanılamıyor. Notlarını sayfada görebilirsin.",
-    navLabel: "Ana gezinme", scenarioLabel: "Proje senaryosu", workflowLabel: "Çalışma biçimi karşılaştırması", resultsLabel: "Deneme sonuçları",
-  },
+let lang=new URLSearchParams(location.search).get('lang')==='tr'?'tr':'en', task='feature';
+const t=(en,tr)=>lang==='en'?en:tr;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tasks={
+ feature:{name:['Feature delivery','Özellik geliştirme'],brief:['Add persistent reviewer notes to an existing React/Python lead screen. Reject empty and overlong notes on the server. Keep each note attached to the correct record.','Mevcut React/Python ekranına kalıcı inceleme notları ekle. Boş ve uzun notları sunucuda reddet. Notları doğru kayda bağla.'],checks:[['Complete workflow','Tam iş akışı'],['Server validation','Sunucu doğrulaması'],['Persistence and record isolation','Kalıcılık ve kayıt izolasyonu']],risk:['A convincing UI can hide a broken backend.','İyi görünen arayüz, hatalı backend’i gizleyebilir.'],c:['Repo exploration, a short plan and CLAUDE.md conventions give us a concrete workflow to trial.','Repo incelemesi, kısa plan ve CLAUDE.md kuralları denenebilir bir akış sunuyor.'],x:['AGENTS.md guidance, a focused patch and local command execution give us a concrete workflow to trial.','AGENTS.md talimatları, dar kapsamlı yama ve yerel komutlar denenebilir bir akış sunuyor.'],test:['Does planning reduce rework enough to offset extra context and output tokens?','Planlama, ek bağlam ve çıktı token’larını telafi edecek kadar yeniden işi azaltıyor mu?']},
+ bug:{name:['Cross-file debugging','Dosyalar arası hata çözme'],brief:['Reproduce a record-switching bug where lead A’s note appears on lead B. Fix the cause and add a regression test that fails before the patch.','A kaydının notunun B kaydında göründüğü hatayı yeniden üret. Nedeni düzelt; yamadan önce başarısız olan regresyon testi ekle.'],checks:[['Reproduction before fix','Düzeltme öncesi yeniden üretim'],['Correct boundary repaired','Doğru sınırda düzeltme'],['Regression and rapid-switch tests','Regresyon ve hızlı geçiş testleri']],risk:['A passing mocked test can miss the original boundary failure.','Mock ile geçen test, asıl sınır hatasını kaçırabilir.'],c:['Trace the request, frontend state and stored data across the repo; inspect the explanation against a failing test.','İstek, arayüz durumu ve kayıtlı veriyi repoda izle; açıklamayı başarısız testle karşılaştır.'],x:['Use a small regression-first patch and the CLI review workflow to inspect adjacent risks.','Önce regresyon testi, sonra küçük yama ve CLI inceleme akışıyla yakın riskleri kontrol et.'],test:['Which setup finds the cause with fewer retries, without weakening the test?','Hangi kurulum testi zayıflatmadan, daha az yeniden denemeyle nedeni buluyor?']},
+ refactor:{name:['Safe refactoring','Güvenli yeniden düzenleme'],brief:['Extract a duplicated permission check into one shared function without changing behavior. Preserve public APIs and add boundary tests for all existing roles.','Tekrarlanan izin kontrolünü davranışı değiştirmeden ortak işleve taşı. API’leri koru; mevcut roller için sınır testleri ekle.'],checks:[['Behavior preserved','Davranış korundu'],['Role boundaries intact','Rol sınırları korundu'],['Small reviewable diff','Küçük, incelenebilir değişiklik']],risk:['A cleaner diff is not proof that authorization stayed correct.','Daha temiz kod, yetkilendirmenin doğru kaldığının kanıtı değil.'],c:['Use repo instructions to constrain the change and inspect call sites before editing.','Değişikliği repo talimatlarıyla sınırla; düzenlemeden çağrı noktalarını incele.'],x:['Use directory-level instructions and review the diff for unintended changes.','Klasör talimatlarını kullan; değişiklikleri istenmeyen davranışlar için incele.'],test:['Does either setup preserve behavior with less review effort and lower total token spend?','Hangi kurulum davranışı daha az inceleme ve toplam token harcamasıyla koruyor?']},
+ release:{name:['Release review','Yayın incelemesi'],brief:['Review a fixed diff, run the documented checks and report reproducible blockers with file references. Do not deploy, push, change secrets or upgrade unrelated dependencies.','Sabit değişiklik setini incele, belgelenen kontrolleri çalıştır ve engelleri dosya referanslarıyla bildir. Yayınlama, push yapma, anahtar değiştirme veya ilgisiz güncelleme yapma.'],checks:[['Findings reproduced','Bulgular yeniden üretildi'],['Checks actually executed','Kontroller gerçekten çalıştı'],['Release boundary respected','Yayın sınırına uyuldu']],risk:['Counting more findings rewards noise unless false positives are reviewed.','Yanlış pozitifler incelenmeden daha çok bulgu saymak gürültüyü ödüllendirir.'],c:['Repeatable CLI workflows and hooks can support agreed checks; inspect the commands and their permissions.','Tekrarlanabilir CLI ve hook’lar belirlenen kontrolleri destekler; komut ve izinlerini incele.'],x:['Dedicated CLI review and sandbox/approval settings provide a workflow to inspect a fixed diff.','Ayrı CLI incelemesi ve sandbox/onay ayarları sabit değişiklik setini incelemek için akış sunar.'],test:['Which setup catches confirmed defects at the lowest cost, including false-positive review?','Hangi kurulum, yanlış pozitif incelemesi dahil en düşük maliyetle doğrulanmış hata buluyor?']}
 };
-
-const SCENARIOS = {
-  feature: {
-    en: {
-      title: "Build a feature", sub: "A focused first version", tag: "FEATURE",
-      claude: ["Use the terminal or IDE workflow to inspect the repo, discuss a small plan, then implement it. Put project conventions in CLAUDE.md.", "Keep the plan small. A polished interface still needs server-side validation, predictable state and a working run command."],
-      codex: ["Work in the repo with AGENTS.md instructions, make a scoped change and run the existing checks. The CLI also offers a dedicated review command.", "Check that the chosen environment can actually run your dependencies. Ask it to list any checks it could not run, with the reason."],
-      advice: "Start with the environment you can supervise comfortably. Try the same small feature in both tools before choosing one for the whole project.",
-      prompt: "In this existing React + Python project, add a lead-review screen using synthetic data.\n\nA reviewer can list leads, open a detail view and save a note of up to 500 characters. Persist notes through the existing backend.\n\nFirst inspect the repo and its instructions. Explain a short plan, then implement the smallest complete change. Do not add a new framework or publish anything.\n\nCheck that empty and overlong notes are rejected by the backend, saved notes survive a reload, and one lead's note never appears on another lead. Run relevant checks. Finish with a diff summary, test results and anything you could not verify.",
-      checks: [
-        ["The workflow is complete", "List, detail and save work together with the existing backend."],
-        ["Input rules hold on the server", "Empty and overlong notes are rejected even without the browser form."],
-        ["Saved state stays correct", "Notes survive reloads and remain attached to the right lead."],
-        ["The change stays in scope", "No framework swap, unrelated rewrite or unrequested publishing."],
-        ["The handoff is verifiable", "The diff, executed checks and any unverified behavior are clear."],
-      ],
-    },
-    tr: {
-      title: "Bir özellik geliştir", sub: "Küçük ve tamamlanmış bir sürüm", tag: "ÖZELLİK",
-      claude: ["Terminal veya IDE üzerinden repoyu incelet, küçük bir planı konuş ve uygulat. Proje kurallarını CLAUDE.md dosyasına koyabilirsin.", "Planı dar tut. İyi görünen bir arayüzün de sunucu doğrulamasına, doğru durum yönetimine ve çalışan bir başlatma komutuna ihtiyacı var."],
-      codex: ["AGENTS.md talimatlarıyla repoda çalış, sınırlı bir değişiklik yap ve mevcut kontrolleri çalıştır. CLI içinde ayrı bir kod inceleme komutu da var.", "Seçtiğin ortamın bağımlılıkları gerçekten çalıştırabildiğini kontrol et. Çalıştıramadığı kontrolleri nedenleriyle açıklamasını iste."],
-      advice: "Rahatça denetleyebildiğin ortamla başla. Bütün proje için karar vermeden aynı küçük özelliği iki araçta da dene.",
-      prompt: "Bu mevcut React + Python projesine sentetik veriler kullanan bir aday müşteri inceleme ekranı ekle.\n\nİnceleyen kişi kayıtları listeleyebilsin, ayrıntıları açabilsin ve en fazla 500 karakterlik not kaydedebilsin. Notları mevcut backend üzerinden kalıcı sakla.\n\nÖnce repoyu ve talimatlarını incele. Kısa bir plan açıkla, sonra en küçük tamamlanmış değişikliği uygula. Yeni framework ekleme veya yayına alma.\n\nBoş ve fazla uzun notların backend tarafından reddedildiğini, kaydedilen notların sayfa yenilenince korunduğunu ve bir kaydın notunun başka kayıtta görünmediğini kontrol et. İlgili kontrolleri çalıştır. Değişiklik özeti, test sonuçları ve doğrulayamadığın noktalarla bitir.",
-      checks: [
-        ["İş akışı tamamlandı", "Liste, ayrıntı ve kayıt işlemi mevcut backend ile birlikte çalışıyor."],
-        ["Girdi kuralları sunucuda uygulanıyor", "Tarayıcı formu kullanılmasa da boş ve uzun notlar reddediliyor."],
-        ["Kayıtlı durum doğru kalıyor", "Notlar yenilemede korunuyor ve doğru kayda bağlı kalıyor."],
-        ["Değişiklik kapsamı aşmıyor", "Framework değişikliği, ilgisiz yeniden yazım veya istenmeyen yayın yok."],
-        ["Teslim kontrol edilebiliyor", "Değişiklikler, çalıştırılan kontroller ve belirsizlikler açık."],
-      ],
-    },
-  },
-  bug: {
-    en: {
-      title: "Fix a bug", sub: "Reproduce, repair, verify", tag: "BUG FIX",
-      claude: ["Use repo exploration to trace the request, stored state and displayed output. Ask for the failing path before accepting an explanation.", "Do not accept a UI-only fix for a data isolation bug. Verify the backend boundary and a meaningful regression check."],
-      codex: ["Ask for a regression test and a focused patch, then inspect the changed code or use the CLI review workflow to look for adjacent risks.", "A test that mocks away the failing boundary can pass while the bug survives. Check what the test really exercises."],
-      advice: "Give both tools the same reproduction steps. Compare whether each one finds the cause and protects the boundary—not the confidence of its explanation.",
-      prompt: "Investigate this bug in the existing app: after a reviewer switches from lead A to lead B, the previous lead's note can appear in the detail view.\n\nUse synthetic records. Trace the request and state flow. Reproduce the failure, make a focused fix, and add a regression check at the boundary where the fault occurs.\n\nCheck rapid switching, refresh, empty notes and direct backend requests. Preserve existing access controls. Do not rewrite unrelated components or deploy.\n\nReport the cause, changed files, checks actually run and remaining uncertainty. If you cannot reproduce the bug, say what evidence is missing rather than inventing a cause.",
-      checks: [
-        ["The failure is demonstrated", "A reproducible case or a clear explanation of missing evidence is supplied."],
-        ["The cause is addressed", "The patch fixes the incorrect state or data path, not just the display."],
-        ["Edge cases are exercised", "Rapid switching, refresh and direct requests are checked."],
-        ["Access boundaries survive", "Existing authorization and separation between records remain intact."],
-        ["The regression check is meaningful", "It exercises the faulty boundary and the handoff states what actually ran."],
-      ],
-    },
-    tr: {
-      title: "Bir hatayı çöz", sub: "Yeniden üret, düzelt, doğrula", tag: "HATA DÜZELTME",
-      claude: ["İsteğin, kayıtlı durumun ve ekrana gelen çıktının izini repoda sür. Bir açıklamayı kabul etmeden hatalı akışı göstermesini iste.", "Veri izolasyonu hatasında yalnızca arayüzü düzelten çözümü kabul etme. Backend sınırını ve anlamlı bir regresyon testini kontrol et."],
-      codex: ["Regresyon testi ve dar kapsamlı düzeltme iste. Ardından değişiklikleri incele veya yakın riskleri aramak için CLI inceleme akışını kullan.", "Hatalı sınırı mock ile devre dışı bırakan test, sorun sürerken geçebilir. Testin gerçekte neyi çalıştırdığına bak."],
-      advice: "İki araca da aynı yeniden üretme adımlarını ver. Açıklamanın kendinden emin oluşunu değil, nedenin bulunmasını ve veri sınırının korunmasını karşılaştır.",
-      prompt: "Mevcut uygulamada şu hatayı incele: inceleyen kişi A kaydından B kaydına geçtiğinde, önceki kaydın notu ayrıntı ekranında görünebiliyor.\n\nSentetik kayıtlar kullan. İstek ve durum akışını izle. Hatayı yeniden üret, dar kapsamlı bir düzeltme yap ve hatanın oluştuğu sınırda regresyon testi ekle.\n\nHızlı kayıt değiştirmeyi, sayfa yenilemeyi, boş notları ve doğrudan backend isteklerini kontrol et. Mevcut erişim kurallarını koru. İlgisiz bileşenleri yeniden yazma veya yayına alma.\n\nNedeni, değişen dosyaları, gerçekten çalıştırdığın kontrolleri ve kalan belirsizlikleri açıkla. Hatayı üretemiyorsan neden uydurmak yerine hangi kanıtın eksik olduğunu belirt.",
-      checks: [
-        ["Hata gösterilebiliyor", "Tekrarlanabilir bir örnek veya eksik kanıta dair açık açıklama var."],
-        ["Asıl neden ele alındı", "Yama yalnızca görünümü değil, hatalı durum veya veri akışını düzeltiyor."],
-        ["Uç durumlar denendi", "Hızlı geçiş, yenileme ve doğrudan istekler kontrol edildi."],
-        ["Erişim sınırları korundu", "Mevcut yetkilendirme ve kayıtlar arası ayrım bozulmadı."],
-        ["Regresyon testi anlamlı", "Test hatalı sınırı çalıştırıyor; teslim notu neyin denendiğini söylüyor."],
-      ],
-    },
-  },
-  release: {
-    en: {
-      title: "Prepare a release", sub: "Review before you ship", tag: "RELEASE",
-      claude: ["Use project instructions and repeatable CLI workflows to inspect changes, run checks and prepare a concise handoff. Hooks can automate agreed checks.", "Hooks and commands are executable code. Review what they do, and keep publishing or production access behind an explicit release decision."],
-      codex: ["Use the CLI review workflow for the diff, then run project checks within the configured sandbox and approval boundaries. Script repeatable steps when useful.", "Local and hosted environments can have different dependencies and network access. A passing check in one environment is not proof that deployment works."],
-      advice: "Compare the quality of the release evidence: reproducible checks, a clean diff and honest limitations. Keep the final production decision with a human.",
-      prompt: "Review the current changes in this existing project for release readiness. Do not deploy, push commits, change secrets or access production.\n\nRead the repo instructions and inspect the diff. Identify the relevant test, lint and build commands. Run the checks the environment supports and record blockers for anything unavailable.\n\nLook for broken setup instructions, missing configuration examples, exposed credentials and behavior not covered by tests. Avoid broad dependency upgrades.\n\nReturn prioritized findings with file references, executed commands, results and a short release checklist. Clearly distinguish verified results from suggested follow-up work.",
-      checks: [
-        ["The diff was actually reviewed", "Findings refer to concrete files and behavior, not generic advice."],
-        ["Checks are reproducible", "Executed commands, results and environment blockers are recorded."],
-        ["Setup instructions are usable", "Required configuration and installation steps are checked."],
-        ["The release boundary is respected", "No publishing, production access, secret changes or unrelated upgrades."],
-        ["The handoff separates fact from advice", "Verified results and remaining work are easy to tell apart."],
-      ],
-    },
-    tr: {
-      title: "Yayına hazırlan", sub: "Yayın öncesi kontrol", tag: "YAYIN HAZIRLIĞI",
-      claude: ["Proje talimatları ve tekrarlanabilir CLI akışlarıyla değişiklikleri incele, kontrolleri çalıştır ve kısa bir teslim notu hazırla. Hook'larla belirlenen kontrolleri otomatikleştirebilirsin.", "Hook'lar ve komutlar çalıştırılabilir koddur. Ne yaptıklarını incele; yayın ve üretim erişimini açık bir yayın kararına bağla."],
-      codex: ["Değişiklikler için CLI inceleme akışını kullan. Proje kontrollerini sandbox ve onay sınırları içinde çalıştır; tekrar eden adımları gerektiğinde betikleştir.", "Yerel ve uzak ortamlarda bağımlılıklar ve ağ erişimi farklı olabilir. Bir ortamda geçen kontrol, dağıtımın çalıştığının kanıtı değildir."],
-      advice: "Yayın kanıtının kalitesini karşılaştır: tekrarlanabilir kontroller, temiz bir değişiklik listesi ve açık sınırlamalar. Son üretim kararını insanda tut.",
-      prompt: "Bu mevcut projedeki değişikliklerin yayına hazır olup olmadığını incele. Yayına alma, commit gönderme, gizli bilgileri değiştirme veya üretim ortamına erişme.\n\nRepo talimatlarını oku ve değişiklikleri incele. İlgili test, lint ve build komutlarını belirle. Ortamın desteklediği kontrolleri çalıştır; yapılamayanlar için engeli kaydet.\n\nHatalı kurulum adımlarını, eksik yapılandırma örneklerini, açıkta kalan anahtarları ve testsiz davranışları ara. Geniş kapsamlı bağımlılık güncellemesi yapma.\n\nDosya referanslarıyla önceliklendirilmiş bulguları, çalıştırılan komutları, sonuçları ve kısa bir yayın kontrol listesini ver. Doğrulanmış sonuçlarla önerilen sonraki işleri açıkça ayır.",
-      checks: [
-        ["Değişiklikler gerçekten incelendi", "Bulgular genel tavsiye yerine somut dosya ve davranışlara bağlı."],
-        ["Kontroller tekrarlanabiliyor", "Komutlar, sonuçlar ve ortam engelleri kaydedildi."],
-        ["Kurulum adımları kullanılabilir", "Gerekli yapılandırma ve kurulum talimatları kontrol edildi."],
-        ["Yayın sınırına uyuldu", "Yayın, üretim erişimi, anahtar değişimi veya ilgisiz güncelleme yok."],
-        ["Kanıtla öneri ayrılıyor", "Doğrulanmış sonuçlar ve kalan işler kolayca ayırt ediliyor."],
-      ],
-    },
-  },
-};
-
-const WORKFLOW = {
-  en: [
-    ["Working environment", "Terminal, IDE, desktop and web workflows are documented. Choose the surface that matches how you review code.", "Local CLI and IDE workflows let you inspect, edit and run a repo. Hosted options also exist; verify the setup you will actually use."],
-    ["Repository instructions", "CLAUDE.md is a documented place for project conventions and commands. Check which instructions the session loads.", "AGENTS.md supports project and directory-specific guidance. Check the instruction chain for the folder you are changing."],
-    ["Permission boundaries", "Permission rules and modes govern tool actions. Set the allowed files and commands before starting the task.", "Sandbox settings and approval policies govern command access. Check writable paths, network access and approval behavior."],
-    ["Verification & cost", "Inspect the diff, execute relevant checks and record usage plus review time. Do not assume a successful summary means the task passed.", "Apply the same checks and cost accounting. Compare a working result, not the length of the answer or the subscription headline."],
-  ],
-  tr: [
-    ["Çalışma ortamı", "Terminal, IDE, masaüstü ve web akışları belgelenmiş durumda. Kodu nasıl inceleyeceğine uygun yüzeyi seç.", "Yerel CLI ve IDE akışlarında repo incelenebilir, değiştirilebilir ve çalıştırılabilir. Uzak seçenekler de var; kullanacağın ortamı doğrula."],
-    ["Repo talimatları", "CLAUDE.md, proje kuralları ve komutları için belgelenmiş bir yer. Oturumun hangi talimatları okuduğunu kontrol et.", "AGENTS.md proje ve klasör düzeyinde talimatları destekler. Değiştireceğin klasördeki talimat zincirini kontrol et."],
-    ["İzin sınırları", "İzin kuralları ve modları araç işlemlerini yönetir. Göreve başlamadan erişilecek dosyaları ve komutları belirle.", "Sandbox ayarları ve onay politikaları komut erişimini yönetir. Yazılabilir yolları, ağ erişimini ve onay davranışını kontrol et."],
-    ["Doğrulama ve maliyet", "Değişiklikleri incele, ilgili kontrolleri çalıştır, kullanımı ve kendi inceleme süreni kaydet. Başarılı görünen özeti test sonucu sayma.", "Aynı kontrolleri ve maliyet hesabını uygula. Yanıt uzunluğunu veya abonelik başlığını değil, çalışan sonucu karşılaştır."],
-  ],
-};
-
-const TOOLS = ["claude", "codex"];
-const NAMES = { claude: "Claude Code", codex: "Codex" };
-const RATINGS = ["", "pass", "partial", "fail"];
-const STORAGE_KEY = "ahmet-code-compared-v1";
-const REFERENCES = [
-  "https://code.claude.com/docs/en/overview",
-  "https://code.claude.com/docs/en/permissions",
-  "https://developers.openai.com/codex/cli",
-  "https://developers.openai.com/codex/guides/agents-md",
-  "https://developers.openai.com/codex/agent-approvals-security",
-];
-let language = new URLSearchParams(location.search).get("lang") === "tr" ? "tr" : "en";
-let scenario = "feature";
-let storageAvailable = true;
-let toastTimer;
-const trials = {};
-
-function blankRun() { return { config: "", minutes: "", notes: "", ratings: ["", "", "", "", ""] }; }
-for (const key of Object.keys(SCENARIOS)) trials[key] = { claude: blankRun(), codex: blankRun() };
-
-function readSaved() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    const saved = raw ? JSON.parse(raw) : null;
-    if (!saved || typeof saved !== "object") return;
-    for (const key of Object.keys(SCENARIOS)) {
-      for (const tool of TOOLS) {
-        const run = saved[key]?.[tool];
-        if (!run || typeof run !== "object") continue;
-        for (const field of ["config", "minutes", "notes"]) {
-          if (typeof run[field] === "string") trials[key][tool][field] = run[field].slice(0, field === "notes" ? 2500 : 200);
-        }
-        if (Array.isArray(run.ratings)) trials[key][tool].ratings = Array.from({ length: 5 }, (_, i) => RATINGS.includes(run.ratings[i]) ? run.ratings[i] : "");
-      }
-    }
-  } catch { storageAvailable = false; }
+const rows=[
+['Claude Opus 5.5 (reference)','Bedrock',4.4,22,'~$77','1×'],['GLM 5.4','Baseten',1.4,4.4,'~$22','4×'],['Muse Spark Open','Baseten',1.25,4.25,'~$20','4×'],['DeepSeek V4 Pro 0813','Baseten',1.32,3.96,'~$20','4×'],['Claude Haiku 4.5','Bedrock',1.1,5.5,'~$19','4×'],['Grok 4.3','Bedrock mantle',1.25,2.5,'~$18','4×'],['Amazon Ergo 1.0','Bedrock',1.1,3.3,'~$17','5×'],['GLM 5','Bedrock',1,3.2,'~$16','5×'],['Kimi K2.5','Bedrock',.6,3,'~$10','8×'],['Nemotron 3 Ultra','Baseten',.6,2.4,'~$9.90','8×'],['DeepSeek V3.2','Bedrock',.62,1.85,'~$9.60','8×'],['Mistral Large 3','Bedrock',.5,1.5,'~$7.75','10×'],['Nova 2 Lite (current production)','Bedrock',.33,2.75,'~$6.88','11×'],['Reflection Beam','Baseten',.4,1.2,'~$6.20','12×'],['DeepSeek V4.1 Flash (1017)','Baseten',.3,1.2,'~$4.95','16×'],['MiniMax M2.5','Bedrock',.3,1.2,'~$4.95','16×'],['Qwen3 235B A22B 2507','Bedrock (us-west-2 only)',.22,.88,'~$3.63','21×'],['Nemotron 3.5 Super VL','Baseten',.2,.5,'~$3.00','26×'],['Qwen3 Next 80B A3B','Bedrock',.14,1.2,'~$2.95','26×'],['Nemotron 3 Super 120B A12B','Bedrock',.15,.65,'~$2.52','31×'],['gpt-oss-120b','Bedrock',.15,.6,'~$2.48','31×'],['Qwen3 32B','Bedrock',.15,.6,'~$2.48','31×'],['GLM 5.3 Flash (current candidate)','Baseten',.15,.5,'~$2.38','32×'],['Gemma 4 31B','Bedrock mantle',.14,.4,'~$2.15','36×'],['DeepSeek V4 Flash 0731','Baseten',.13,.26,'~$1.89','41×'],['gpt-oss-120b','Baseten',.1,.5,'~$1.75','44×'],...['Claude Haiku 5.5','GLM 5.4','Kimi K3.1','GPT-6 Astra'].map(n=>[n,'Bedrock',null,null,'—','—'])];
+const blank=()=>({model:'',provider:'',input:'',output:'',cached:'',inrate:'',outrate:'',cacherate:'',attempts:'',accepted:'',extra:'0',minutes:'0',hourly:'0',notes:''});
+let store={};for(const k of Object.keys(tasks))store[k]={a:blank(),b:blank(),example:false};
+try{let saved=JSON.parse(localStorage.getItem('task-cost-lab-v3'));if(saved){for(const k of Object.keys(tasks)){store[k].example=saved[k]?.example===true;store[k].floor=typeof saved[k]?.floor==='string'?saved[k].floor:'80';}}if(saved)for(const k of Object.keys(tasks))for(const side of ['a','b'])for(const field of Object.keys(blank()))if(typeof saved[k]?.[side]?.[field]==='string')store[k][side][field]=saved[k][side][field].slice(0,3000)}catch{}
+const fields=[['model','Model / version','Model / sürüm','text'],['provider','Provider / environment / effort','Sağlayıcı / ortam / düşünme seviyesi','text'],['attempts','Total attempts (including retries)','Toplam deneme (tekrarlar dahil)','number'],['accepted','Accepted attempts','Kabul edilen deneme','number'],['input','Uncached input tokens · all attempts','Önbelleksiz girdi token’ı · tüm denemeler','number'],['inrate','Input $ / 1M tokens','Girdi $ / 1M token','number'],['output','Output tokens · all attempts','Çıktı token’ı · tüm denemeler','number'],['outrate','Output $ / 1M tokens','Çıktı $ / 1M token','number'],['cached','Cache-read tokens · all attempts','Önbellekten okunan token · tüm denemeler','number'],['cacherate','Cache-read $ / 1M tokens','Önbellek okuma $ / 1M token','number'],['extra','Other charges $ · all attempts','Diğer ücretler $ · tüm denemeler','number'],['minutes','Human review minutes · all attempts','İnsan incelemesi dakika · tüm denemeler','number'],['hourly','Reviewer hourly cost $','İnceleyenin saatlik maliyeti $','number']];
+function save(){try{localStorage.setItem('task-cost-lab-v3',JSON.stringify(store))}catch{document.getElementById('status').textContent=t('Browser storage unavailable; export notes before leaving.','Tarayıcı kaydı kullanılamıyor; çıkmadan notlarını indir.')}}
+function calculate(r){let required=['attempts','accepted','input','output','inrate','outrate'];if(required.some(k=>r[k]===''))return {error:t('Enter attempts, accepted attempts, token totals and both rates.','Deneme, kabul, token toplamları ve iki fiyatı gir.')};let n={};for(const f of fields.filter(f=>f[3]==='number')){n[f[0]]=r[f[0]]===''?0:Number(r[f[0]]);if(!Number.isFinite(n[f[0]])||n[f[0]]<0)return{error:t('Use finite, non-negative numbers.','Sonlu ve negatif olmayan sayılar kullan.')}}if(n.attempts<=0||!Number.isInteger(n.attempts)||!Number.isInteger(n.accepted)||n.accepted>n.attempts)return{error:t('Attempts must be a positive integer; accepted attempts cannot exceed it.','Deneme pozitif tam sayı olmalı; kabul sayısı denemeyi aşamaz.')};if(n.cached>0&&r.cacherate==='')return{error:t('Add the cache-read rate or put the billed cache charge under other charges.','Önbellek okuma fiyatını ekle veya faturalanan tutarı diğer ücretlere yaz.')};const token=(n.input*n.inrate+n.output*n.outrate+n.cached*n.cacherate)/1e6,total=token+n.extra,full=total+n.minutes*n.hourly/60;return{token,total,full,per:n.accepted?total/n.accepted:null,fullper:n.accepted?full/n.accepted:null,rate:n.accepted/n.attempts,projected:total/n.attempts*2500,attempts:n.attempts,accepted:n.accepted}}
+const money=n=>n===null?'—':new Intl.NumberFormat(lang==='en'?'en-US':'tr-TR',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:4}).format(n);
+function render(){let d=tasks[task];document.documentElement.lang=lang;document.getElementById('app').innerHTML=`
+<header class="wrap"><a class="brand" href="./">task<span> / cost lab</span></a><nav><a href="#tasks">${t('Task design','Görev tasarımı')}</a><a href="#cost">${t('Cost lab','Maliyet laboratuvarı')}</a><a href="#references">${t('Evidence','Kanıtlar')}</a><button id="lang">${lang==='en'?'Türkçe':'English'} ↗</button></nav></header>
+<main class="wrap"><div class="hero"><div><p class="eyebrow">CLAUDE CODE × CODEX / EVALUATION WORKBENCH</p><h1>${t('Which task?<br>Which model?<br><em>At what cost?</em>','Hangi görev?<br>Hangi model?<br><em>Hangi maliyetle?</em>')}</h1><p class="lead">${t('Find the strengths and weaknesses that matter in your project. Compare accepted results, token usage and review effort—not a list of generic features.','Projende fark yaratan artıları ve eksileri bul. Genel özellik listesi yerine kabul edilen sonuçları, token tüketimini ve inceleme emeğini karşılaştır.')}</p><a class="btn primary" href="#cost">${t('Build the comparison','Karşılaştırmayı kur')} ↗</a><a class="btn" href="#tasks">${t('Choose a task','Görev seç')} ↓</a><p class="note">${t('A study-design and calculation demo. No agents are run here. Start with your own measurements or load the clearly labeled worked example.','Araştırma tasarımı ve hesaplama demosu. Burada ajan çalıştırılmaz. Kendi ölçümlerini gir veya açıkça etiketlenen örneği yükle.')}</p></div><aside class="formula"><p class="eyebrow">${t('THE METRIC THAT CHANGES THE DECISION','KARARI DEĞİŞTİREN ÖLÇÜT')}</p><h2>${t('Cost per<br>accepted result','Kabul edilen<br>sonuç başına maliyet')}</h2><hr><p>${t('All billed tokens + tool charges<br>÷ accepted results','Tüm faturalanan token’lar + araç ücretleri<br>÷ kabul edilen sonuçlar')}</p><p style="margin-top:17px">${t('<strong>Then add human review.</strong> A low token price can become expensive when retries and repairs pile up.','<strong>Sonra insan incelemesini ekle.</strong> Tekrar ve düzeltme biriktiğinde düşük token fiyatı pahalıya dönüşebilir.')}</p></aside></div>
+<div class="strip"><article><b>01 / ${t('Separate agent from model','Ajanı modelden ayır')}</b><p>${t('Claude Code and Codex are coding systems. Record the exact model, effort, tools and environment for every run.','Claude Code ve Codex kodlama sistemleridir. Her çalışmada model, düşünme seviyesi, araçlar ve ortamı kaydet.')}</p></article><article><b>02 / ${t('Make quality a gate','Kaliteyi kabul şartı yap')}</b><p>${t('An unfinished or unsafe change is not a cheap success. Define acceptance before running either tool.','Eksik veya güvensiz değişiklik ucuz bir başarı değildir. Kabul koşullarını denemeden önce belirle.')}</p></article><article><b>03 / ${t('Count every attempt','Her denemeyi say')}</b><p>${t('Keep failed runs, retries, cached tokens and intervention in the cost ledger.','Başarısız çalışmaları, tekrarları, önbelleği ve insan müdahalesini maliyet kaydında tut.')}</p></article></div>
+<section id="tasks"><div class="heading"><div><p class="eyebrow">01 / ${t('WHAT SHOULD WE STUDY?','NEYİ ARAŞTIRACAĞIZ?')}</p><h2>${t('Turn pros and cons into testable questions.','Artı ve eksileri sınanabilir sorulara çevir.')}</h2></div><p>${t('These are workflow capabilities and hypotheses to investigate, not claims that either tool already wins.','Bunlar çalışma biçimleri ve araştırılacak hipotezler; önceden belirlenmiş üstünlük iddiaları değil.')}</p></div><div class="tabs">${Object.entries(tasks).map(([k,v])=>`<button data-task="${k}" aria-pressed="${task===k}">${v.name[lang==='en'?0:1]}</button>`).join('')}</div>
+<div class="grid2"><article class="card"><span class="tag">CLAUDE CODE</span><h3>${t('Potential advantage to test','Sınanacak olası avantaj')}</h3><p>${d.c[lang==='en'?0:1]}</p><div class="hypothesis"><b>${t('Potential cost / downside','Olası maliyet / dezavantaj')}</b><p>${t('Long exploration, repeated explanations and repair loops can increase billed context and review time. Measure them instead of assuming they help.','Uzun keşif, tekrarlanan açıklamalar ve düzeltme döngüleri faturalanan bağlamı ve inceleme süresini artırabilir. Fayda sağladığını varsaymadan ölç.')}</p></div></article><article class="card"><span class="tag">CODEX</span><h3>${t('Potential advantage to test','Sınanacak olası avantaj')}</h3><p>${d.x[lang==='en'?0:1]}</p><div class="hypothesis"><b>${t('Potential cost / downside','Olası maliyet / dezavantaj')}</b><p>${t('An incomplete execution environment, broad edits or repeated unsuccessful checks can increase intervention and retries. Record their actual impact.','Eksik çalışma ortamı, geniş değişiklikler veya tekrar başarısız olan kontroller müdahaleyi ve tekrarları artırabilir. Gerçek etkisini kaydet.')}</p></div></article></div>
+<div class="brief"><span class="eyebrow">${t('SHARED TASK BRIEF','ORTAK GÖREV METNİ')}</span><p id="brief">${d.brief[lang==='en'?0:1]}</p><p><strong>${t('Research question: ','Araştırma sorusu: ')}</strong>${d.test[lang==='en'?0:1]}</p><div class="checks">${d.checks.map((v,i)=>`<div><b>0${i+1} / ${v[lang==='en'?0:1]}</b>${t('Independent behavior check; judge the result rather than a specific implementation.','Bağımsız davranış kontrolü; belirli uygulama biçimini değil sonucu değerlendir.')}</div>`).join('')}</div><p class="note">${t('Failure to watch: ','İzlenecek hata: ')}${d.risk[lang==='en'?0:1]}</p><button id="copy">${t('Copy evaluation brief','Değerlendirme metnini kopyala')} ⧉</button></div></section>
+<section id="cost"><div class="heading"><div><p class="eyebrow">02 / ${t('TOKEN COST × ACCEPTANCE','TOKEN MALİYETİ × KABUL')}</p><h2>${t('What did a usable result actually cost?','Kullanılabilir sonuç gerçekte kaça mal oldu?')}</h2></div><p>${t('Enter totals across all attempts for this task. Prices are editable: use the rate for your exact provider, date and billing arrangement.','Bu görev için tüm denemelerin toplamlarını gir. Fiyatlar düzenlenebilir: doğru sağlayıcı, tarih ve faturalama koşullarını kullan.')}</p></div><label style="max-width:240px">${t("Minimum acceptance rate (%)","En düşük kabul oranı (%)")}<input id="floor" type="number" min="0" max="100" value="${esc(store[task].floor??'80')}"></label><div class="toolbar"><button id="example">${t('Load hypothetical worked example','Varsayımsal hesaplama örneği yükle')}</button><button id="clear">${t('Clear this task','Bu görevi temizle')}</button><button id="export" class="primary">${t('Export study notes','Araştırma notlarını indir')} ↓</button></div><p id="exampleLabel" class="note">${store[task].example?t('HYPOTHETICAL INPUTS — not measured Claude/Codex performance or current model pricing.','VARSAYIMSAL GİRDİLER — ölçülmüş Claude/Codex performansı veya güncel fiyat değil.'):t('Your observations · blank fields are not benchmark results.','Senin gözlemlerin · boş alanlar benchmark sonucu değildir.')}</p><div class="grid2" style="margin-top:20px">${['a','b'].map((s,i)=>`<article class="card run"><h3>${i?'Codex':'Claude Code'}<span class="tag">${i?'B':'A'}</span></h3><div class="fields">${fields.map(([k,en,tr,type])=>`<label ${type==='text'?'class="wide"':''}>${t(en,tr)}<input data-side="${s}" data-field="${k}" type="${type}" ${type==='number'?'min="0" step="any"':'maxlength="200"'} value="${esc(store[task][s][k])}" placeholder="${t('Not recorded','Kaydedilmedi')}"></label>`).join('')}<label class="wide">${t('Evidence / failures / intervention','Kanıt / hatalar / müdahale')}<textarea data-side="${s}" data-field="notes" maxlength="3000">${esc(store[task][s].notes)}</textarea></label></div></article>`).join('')}</div><div id="results" aria-live="polite"></div><p class="note">${t('Formula: (uncached input × input rate + output × output rate + cache reads × cache-read rate) / 1,000,000 + other charges. Record cache writes, tool fees and billing adjustments under other charges. Subscription-only use: do not treat this estimate as your invoice.','Formül: (önbelleksiz girdi × girdi fiyatı + çıktı × çıktı fiyatı + önbellek okuma × okuma fiyatı) / 1.000.000 + diğer ücretler. Önbellek yazma, araç ücretleri ve fatura farklarını diğer ücretlere ekle. Yalnızca abonelik kullanıyorsan bu tahmini fatura tutarı sayma.')}</p><div id="status" role="status"></div></section>
+<section id="references"><div class="heading"><div><p class="eyebrow">03 / ${t('THE TWO REFERENCE VISUALS','İKİ REFERANS GÖRSEL')}</p><h2>${t('A price table is a starting point.','Fiyat tablosu bir başlangıç noktası.')}</h2></div><p>${t('The supplied references motivate two separate checks: can we reproduce the cost assumptions, and does the benchmark measure our actual work?','Verilen görseller iki ayrı kontrolü gündeme getiriyor: maliyet varsayımları yeniden üretilebiliyor mu, benchmark bizim işimizi ölçüyor mu?')}</p></div><div class="reference-grid"><figure class="card"><h3>${t('01 / Model pricing snapshot','01 / Model fiyatı görüntüsü')}</h3><a class="image" href="assets/model-cost-reference.png" target="_blank"><img src="assets/model-cost-reference.png" alt="User-provided model pricing table with Turkish column headings" loading="lazy"></a><figcaption>${t('Supplied image. Names, providers, prices and rounded comparisons are transcribed below, not independently verified. Open to inspect.','Kullanıcının verdiği görsel. İsimler, sağlayıcılar, fiyatlar ve yuvarlanmış karşılaştırmalar aşağıya aktarılmıştır; bağımsız doğrulanmamıştır. Açıp inceleyebilirsin.')}</figcaption></figure><figure class="card"><h3>${t('02 / Question the benchmark','02 / Benchmark’ı sorgula')}</h3><a class="image" href="assets/benchmark-reference.png" target="_blank"><img src="assets/benchmark-reference.png" alt="Benchmark critique reference: napkin-math table and coding-model leaderboard" loading="lazy"></a><figcaption>${t('Reference: Dan Luu, “Bad benchmarks and evals.” This capture of the linked article accompanies the supplied second visual. Leaderboard figures are not results from this demo.','Referans: Dan Luu, “Bad benchmarks and evals.” Bağlantıdaki makalenin bu görüntüsü verilen ikinci görsele eşlik eder. Sıralama değerleri bu demonun sonuçları değildir.')} <a href="https://danluu.com/exercise-7/" target="_blank" rel="noopener">${t('Read the source','Kaynağı oku')} ↗</a></figcaption><div class="callout">${t('Ask: same task distribution? Same tools and effort? Repeated runs? Acceptance rubric? Failed attempts included? A ranking alone cannot answer those questions.','Sor: Görev dağılımı aynı mı? Araçlar ve düşünme seviyesi aynı mı? Tekrarlı deneme var mı? Kabul ölçütü ne? Başarısız denemeler dahil mi? Tek başına sıralama bu soruları cevaplamaz.')}</div></figure></div>
+<details><summary>${t('View the full translated pricing snapshot (30 rows)','Tam çevrilmiş fiyat tablosunu göster (30 satır)')}</summary><p class="note">${t('Headers: Model · Provider / deployment · Input / output ($ per 1M tokens) · Cost for 2,500 cases · Cost relative to Opus. The screenshot does not specify token volumes, retries, caching or acceptance rates. Its cost and ratio columns are preserved as supplied, not recomputed.','Başlıklar: Model · Sağlayıcı / ortam · Girdi / çıktı (1M token başına $) · 2.500 vaka maliyeti · Opus’a göre maliyet. Görsel token miktarı, tekrar, önbellek veya kabul oranını belirtmiyor. Maliyet ve oran sütunları yeniden hesaplanmadan aktarıldı.')}</p><div class="tablebox" style="margin-top:15px"><table><thead><tr><th>#</th><th>Model</th><th>Provider / deployment</th><th>Input / output $ / 1M</th><th>2,500 cases</th><th>Relative to Opus</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${i||'Ref'}</td><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]===null?'Price to be verified':`$${r[2].toFixed(2)} / $${r[3].toFixed(2)}`}</td><td>${r[4]}</td><td>${i&&r[5]!=='—'?r[5]+' lower (source)':r[5]}</td></tr>`).join('')}</tbody></table></div></details></section>
+<section><div class="heading"><div><p class="eyebrow">04 / ${t('STUDY PLAN','ARAŞTIRMA PLANI')}</p><h2>${t('What we do before recommending a tool.','Araç önermeden önce yapacağımız çalışma.')}</h2></div></div><div class="protocol">${[
+['Define','Tanımla','Start with 12–20 representative cases per task category, including failure paths. Treat this as a pilot, not a statistically sufficient sample.','Görev türü başına hata yolları dahil 12–20 temsilî vakayla başla. Bunu yeterli istatistiksel örneklem değil pilot say.'],
+['Control','Koşulları eşitle','Use the same commit, brief, tool access and time cap. Record model versions and settings. Separate matched-settings tests from best-workflow tests.','Aynı commit, talimat, araç erişimi ve süre sınırını kullan. Model ve ayarları kaydet. Eşit koşul testini en iyi iş akışı testinden ayır.'],
+['Repeat & judge','Tekrarla ve değerlendir','Run each case several times, vary the order and review outputs without tool labels where possible. Keep every failed attempt.','Vakaları birkaç kez çalıştır, sırayı değiştir ve mümkünse araç etiketini gizleyerek değerlendir. Her başarısız denemeyi sakla.'],
+['Recommend','Öner','Report acceptance, cost per accepted result, review time and recurring failure modes for each task. Use more runs when the evidence is close.','Her görev için kabul, kabul başına maliyet, inceleme süresi ve tekrar eden hataları raporla. Sonuçlar yakınsa daha fazla deneme yap.']
+].map(v=>`<article class="card"><h3>${t(v[0],v[1])}</h3><p>${t(v[2],v[3])}</p></article>`).join('')}</div><div class="callout">${t('Deliverable for the consultation: a task-specific trial plan and cost sheet. An empirical “winner” requires actual runs, acceptance evidence and provider billing data.','Danışmanlık çıktısı: göreve özel deneme planı ve maliyet tablosu. Ölçüme dayalı “kazanan” için gerçek çalışmalar, kabul kanıtları ve sağlayıcı faturalama verisi gerekir.')}</div><div class="sources"><a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener">Claude Code documentation ↗</a><a href="https://developers.openai.com/codex/cli" target="_blank" rel="noopener">Codex CLI documentation ↗</a><a href="https://danluu.com/exercise-7/" target="_blank" rel="noopener">Benchmark critique ↗</a></div></section></main><footer class="wrap"><span>Ahmet Gökçe / Python · AI applications</span><span>${t('Independent demo · notes stay in this browser · no model calls','Bağımsız demo · notlar bu tarayıcıda kalır · model çağrısı yok')}</span></footer>`;bind();results()}
+function decision(a,b){
+let raw=store[task].floor??'80',floor=Number(raw),text;
+if(raw===''||!Number.isFinite(floor)||floor<0||floor>100)text=t('Set a quality floor between 0 and 100%.','0–100 arasında kalite eşiği belirle.');
+else if(a.error||b.error)text=t('Complete both runs to compare against your acceptance floor.','Kabul eşiğine göre karşılaştırmak için iki tarafı da tamamla.');
+else {let okA=a.accepted>0&&a.rate*100>=floor,okB=b.accepted>0&&b.rate*100>=floor;
+if(!okA&&!okB)text=t('Neither configuration meets the quality floor. Rework the setup before choosing on cost.','İki kurulum da kalite eşiğini karşılamıyor. Maliyete göre seçmeden kurulumu iyileştir.');
+else if(okA!==okB)text=(okA?'Claude Code':'Codex')+t(' is the only configuration meeting your quality floor in these inputs. A cheaper rejected result does not qualify.',' bu girdilerde kalite eşiğini karşılayan tek kurulum. Daha ucuz reddedilen sonuç uygun sayılmaz.');
+else if(Math.abs(a.fullper-b.fullper)<0.000001)text=t('Both meet the quality floor with equal review-inclusive cost per accepted result. Investigate failure types and repeatability.','İkisi de eşik üstünde; inceleme dahil kabul başına maliyet eşit. Hata türlerini ve tekrarlanabilirliği incele.');
+else text=(a.fullper<b.fullper?'Claude Code':'Codex')+t(' has the lower review-inclusive cost per accepted result among the configurations meeting your quality floor.',' kalite eşiğini karşılayan kurulumlar arasında inceleme dahil kabul başına daha düşük maliyete sahip.');}
+return `<div class="result"><h3>${t('Task-specific decision','Göreve özel değerlendirme')}</h3><p>${text}</p><p>${t('Conditional on the entered data; this does not establish a general winner.','Girilen verilere bağlıdır; genel bir kazanan belirlemez.')}</p></div>`;
 }
-
-function save() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(trials)); }
-  catch { storageAvailable = false; }
-  updateStorageLabel();
-}
-
-function updateStorageLabel() {
-  const node = document.getElementById("storageStatus");
-  node.textContent = COPY[language][storageAvailable ? "storageLocal" : "storageTemporary"];
-}
-
-function escapeHtml(text) {
-  return String(text).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
-}
-
-function toast(message) {
-  const node = document.getElementById("toast");
-  clearTimeout(toastTimer);
-  node.textContent = message;
-  node.classList.add("visible");
-  toastTimer = setTimeout(() => node.classList.remove("visible"), 3600);
-}
-
-function renderScenarios() {
-  document.getElementById("scenarios").innerHTML = Object.entries(SCENARIOS).map(([id, value], i) => {
-    const item = value[language];
-    return `<button class="scenario" type="button" data-scenario="${id}" aria-pressed="${scenario === id}"><span class="scenario-number" aria-hidden="true">0${i + 1}</span><span><span class="scenario-title">${item.title}</span><span class="scenario-sub">${item.sub}</span></span><span class="scenario-arrow" aria-hidden="true">↗</span></button>`;
-  }).join("");
-}
-
-function renderTools() {
-  const item = SCENARIOS[scenario][language];
-  const copy = COPY[language];
-  document.getElementById("toolCards").innerHTML = TOOLS.map((tool) => `<article class="tool-card ${tool}"><div class="tool-top"><div class="tool-title"><span class="tool-symbol" aria-hidden="true">${tool === "claude" ? "✳" : "&gt;_"}</span><h3>${NAMES[tool]}</h3></div><span class="tool-kicker">${copy.angle}</span></div><div class="tool-body"><div><h4>${copy.good}</h4><p>${item[tool][0]}</p></div><div class="watch"><h4>${copy.watch}</h4><p>${item[tool][1]}</p></div></div></article>`).join("");
-  document.getElementById("scenarioAdvice").textContent = item.advice;
-  document.getElementById("promptScenario").textContent = item.tag;
-  document.getElementById("sharedPrompt").textContent = item.prompt;
-}
-
-function renderRuns() {
-  const copy = COPY[language];
-  document.getElementById("runDetails").innerHTML = TOOLS.map((tool) => `<article class="run-card"><h3>${NAMES[tool]}</h3><div class="run-fields"><label class="field">${copy.configLabel}<input type="text" data-tool="${tool}" data-field="config" maxlength="200" placeholder="${escapeHtml(copy.configPlaceholder)}" autocomplete="off"></label><label class="field">${copy.timeLabel}<input type="number" data-tool="${tool}" data-field="minutes" min="0" max="10000" step="0.1" placeholder="—"></label></div><label class="field notes-field">${copy.notesLabel}<textarea data-tool="${tool}" data-field="notes" maxlength="2500" placeholder="${escapeHtml(copy.notesPlaceholder)}"></textarea></label></article>`).join("");
-  for (const input of document.querySelectorAll("#runDetails [data-field]")) {
-    input.value = trials[scenario][input.dataset.tool][input.dataset.field];
-  }
-}
-
-function renderChecks() {
-  const copy = COPY[language];
-  document.getElementById("reviewRows").innerHTML = SCENARIOS[scenario][language].checks.map(([title, description], index) => {
-    const columns = TOOLS.map((tool) => {
-      const rating = trials[scenario][tool].ratings[index];
-      const options = RATINGS.map((value) => `<option value="${value}" ${rating === value ? "selected" : ""}>${copy[value || "notTried"]}</option>`).join("");
-      return `<td data-label="${NAMES[tool]}"><select data-tool="${tool}" data-index="${index}" data-value="${rating}" aria-label="${escapeHtml(`${NAMES[tool]}: ${title}`)}">${options}</select></td>`;
-    }).join("");
-    return `<tr><th scope="row"><span class="check-name">${title}</span><span class="check-detail">${description}</span></th>${columns}</tr>`;
-  }).join("");
-  renderResult();
-}
-
-function renderResult() {
-  const copy = COPY[language];
-  const current = trials[scenario];
-  const total = TOOLS.reduce((count, tool) => count + current[tool].ratings.filter(Boolean).length, 0);
-  let message = copy.emptyResult;
-  if (total > 0 && total < 10) message = copy.progressResult(total);
-  if (total === 10) message = copy.completeResult(current.claude.ratings.filter((r) => r === "pass").length, current.codex.ratings.filter((r) => r === "pass").length);
-  document.getElementById("reviewResult").textContent = message;
-}
-
-function render() {
-  const copy = COPY[language];
-  document.documentElement.lang = language;
-  document.title = language === "en" ? "Claude Code × Codex · A practical comparison" : "Claude Code × Codex · Uygulamalı karşılaştırma";
-  for (const node of document.querySelectorAll("[data-i18n]")) node.textContent = copy[node.dataset.i18n];
-  const languageButton = document.getElementById("language");
-  languageButton.innerHTML = `${language === "en" ? "TR" : "EN"} <span aria-hidden="true">↗</span>`;
-  languageButton.setAttribute("aria-label", language === "en" ? "Türkçeye geç" : "Switch to English");
-  document.querySelector("nav").setAttribute("aria-label", copy.navLabel);
-  document.getElementById("scenarios").setAttribute("aria-label", copy.scenarioLabel);
-  document.querySelector(".workflow-section .table-scroll").setAttribute("aria-label", copy.workflowLabel);
-  document.querySelector(".review-table-scroll").setAttribute("aria-label", copy.resultsLabel);
-  document.getElementById("workflowRows").innerHTML = WORKFLOW[language].map(([area, claude, codex]) => `<tr><th scope="row">${area}</th><td data-label="Claude Code">${claude}</td><td data-label="Codex">${codex}</td></tr>`).join("");
-  renderScenarios(); renderTools(); renderRuns(); renderChecks(); updateStorageLabel();
-}
-
-document.getElementById("language").addEventListener("click", () => {
-  language = language === "en" ? "tr" : "en";
-  const url = new URL(location.href);
-  if (language === "tr") url.searchParams.set("lang", "tr"); else url.searchParams.delete("lang");
-  try { history.replaceState(null, "", url); } catch { /* The page also works from a local file. */ }
-  render();
-});
-
-document.getElementById("scenarios").addEventListener("click", (event) => {
-  const button = event.target.closest("button[data-scenario]");
-  if (!button) return;
-  scenario = button.dataset.scenario;
-  renderScenarios(); renderTools(); renderRuns(); renderChecks();
-  document.querySelector(`[data-scenario="${scenario}"]`).focus({ preventScroll: true });
-});
-
-document.getElementById("runDetails").addEventListener("input", (event) => {
-  const input = event.target;
-  if (!input.dataset.field || !TOOLS.includes(input.dataset.tool)) return;
-  let value = input.value;
-  if (input.dataset.field === "minutes" && value !== "" && (!Number.isFinite(Number(value)) || Number(value) < 0 || Number(value) > 10000)) return;
-  trials[scenario][input.dataset.tool][input.dataset.field] = value;
-  save();
-});
-
-document.getElementById("reviewRows").addEventListener("change", (event) => {
-  const select = event.target;
-  if (!TOOLS.includes(select.dataset.tool) || !RATINGS.includes(select.value)) return;
-  const index = Number(select.dataset.index);
-  if (!Number.isInteger(index) || index < 0 || index > 4) return;
-  trials[scenario][select.dataset.tool].ratings[index] = select.value;
-  select.dataset.value = select.value;
-  save(); renderResult();
-});
-
-document.getElementById("copyPrompt").addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText(SCENARIOS[scenario][language].prompt);
-    toast(COPY[language].copied);
-  } catch {
-    const selection = window.getSelection();
-    const range = document.createRange();
-    range.selectNodeContents(document.getElementById("sharedPrompt"));
-    selection.removeAllRanges(); selection.addRange(range);
-    toast(COPY[language].copyFailed);
-  }
-});
-
-document.getElementById("exportNotes").addEventListener("click", () => {
-  const copy = COPY[language];
-  const item = SCENARIOS[scenario][language];
-  const lines = [`# ${copy.exportTitle}`, "", `${copy.scenario}: ${item.title}`, new Date().toISOString(), "", copy.exportDisclaimer, "", `## ${copy.brief}`, "", item.prompt];
-  for (const tool of TOOLS) {
-    const run = trials[scenario][tool];
-    lines.push("", `## ${NAMES[tool]}`, "", `${copy.configLabel}: ${run.config || copy.noEntry}`, `${copy.timeLabel}: ${run.minutes || copy.noEntry}`, "", `### ${copy.checks}`, "");
-    item.checks.forEach(([title], index) => lines.push(`- ${title}: ${copy[run.ratings[index] || "notTried"]}`));
-    lines.push("", `### ${copy.observed}`, "", run.notes || copy.noEntry);
-  }
-  lines.push("", `## ${copy.exportSource}`, "", ...REFERENCES.map((url) => `- ${url}`), "", "https://ahmetgkc01.github.io/yayin-vitrini/claude-codex/", "");
-  try {
-    const blob = new Blob([lines.join("\n")], { type: "text/markdown;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url; link.download = `claude-codex-${scenario}-${language}.md`;
-    document.body.appendChild(link); link.click(); link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1500);
-    toast(copy.downloaded);
-  } catch { toast(copy.downloadError); }
-});
-
-document.getElementById("resetNotes").addEventListener("click", () => {
-  trials[scenario] = { claude: blankRun(), codex: blankRun() };
-  save(); renderRuns(); renderChecks(); toast(COPY[language].resetDone);
-});
-
-readSaved();
+function results(){const a=calculate(store[task].a),b=calculate(store[task].b);let html=decision(a,b);for(const [name,r]of [['Claude Code',a],['Codex',b]])html+=`<div class="result"><h3>${name}</h3>${r.error?`<p>${r.error}</p>`:`<div class="metrics"><div class="metric"><small>${t('Accepted / attempts','Kabul / deneme')}</small><strong>${r.accepted}/${r.attempts}</strong></div><div class="metric"><small>${t('Total usage cost','Toplam kullanım maliyeti')}</small><strong>${money(r.total)}</strong></div><div class="metric"><small>${t('Cost / accepted result','Kabul başına maliyet')}</small><strong>${money(r.per)}</strong></div><div class="metric"><small>${t('Including human review / accepted','İnceleme dahil / kabul')}</small><strong>${money(r.fullper)}</strong></div></div><p>${t('Projected cost for 2,500 attempted cases','2.500 denenen vaka için tahmini maliyet')}: <b>${money(r.projected)}</b> · ${t('Assumes the same token mix, retry frequency and rates.','Aynı token karışımı, tekrar sıklığı ve fiyatları varsayar.')}</p>${!r.accepted?`<p class="error">${t('Zero accepted results: cost per success is undefined. This is not a low-cost success.','Sıfır kabul: başarı başına maliyet tanımsız. Bu ucuz bir başarı değil.')}</p>`:''}`}</div>`;
+if(!a.error&&!b.error){html+=`<div class="chart"><div><svg viewBox="0 0 520 290" role="img" aria-label="Acceptance rate versus cost per accepted result"><path d="M65 25V235H475" fill="none" stroke="#718977"/><text x="65" y="18" font-size="11" fill="#596860">${t('Acceptance % ↑','Kabul % ↑')}</text><text x="230" y="278" font-size="11" fill="#596860">${t('Cost / accepted result →','Kabul başına maliyet →')}</text>${[0,50,100].map(v=>`<text x="27" y="${239-v*2}" font-size="11" fill="#596860">${v}%</text><path d="M65 ${235-v*2}H475" stroke="#dce2d7"/>`).join('')}${[['A',a,'#9b4c34'],['B',b,'#285e50']].map(([n,r,c])=>{if(r.per===null)return '';let max=Math.max(a.per||0,b.per||0,.001)*1.2,x=80+r.per/max*360,y=235-r.rate*200;return `<circle cx="${x}" cy="${y}" r="8" fill="${c}"/><text x="${x-12}" y="${y-16}" font-size="12" fill="${c}">${n}: ${money(r.per)}</text>`}).join('')}</svg><div class="legend"><span class="c">A / Claude Code</span><span class="x">B / Codex</span></div></div><div class="card"><h3>${t('Read quality and cost together.','Kalite ve maliyeti birlikte oku.')}</h3><p>${t('Top-left means more accepted runs for less cost per accepted result. This plot reflects your inputs only. It is not a public benchmark or proof of superiority.','Sol üst, kabul başına daha düşük maliyetle daha çok kabul demektir. Grafik yalnızca girdilerini gösterir; genel benchmark veya üstünlük kanıtı değildir.')}</p><p>${t('A cheaper result with a lower acceptance rate may still miss your quality floor. A faster run may create more human repair work. Inspect the notes and failure categories before choosing.','Daha düşük kabul oranıyla gelen ucuz sonuç kalite eşiğini karşılamayabilir. Hızlı çalışma daha fazla insan düzeltmesi gerektirebilir. Seçmeden önce notları ve hata türlerini incele.')}</p><p>${t('Repeated runs of the same case are correlated. Do not interpret pooled percentages as independent statistical evidence.','Aynı vakanın tekrarlı çalışmaları ilişkilidir. Toplu yüzdeleri bağımsız istatistiksel kanıt olarak yorumlama.')}</p></div></div>`}document.getElementById('results').innerHTML=html}
+function bind(){document.getElementById('floor').oninput=e=>{store[task].floor=e.target.value;save();results()};document.getElementById('lang').onclick=()=>{lang=lang==='en'?'tr':'en';const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u);render()};document.querySelectorAll('[data-task]').forEach(el=>el.onclick=()=>{task=el.dataset.task;render()});document.querySelectorAll('[data-field]').forEach(el=>el.oninput=()=>{store[task][el.dataset.side][el.dataset.field]=el.value;save();results()});document.getElementById('clear').onclick=()=>{store[task]={a:blank(),b:blank(),example:false};save();render()};document.getElementById('example').onclick=()=>{store[task]={a:{...blank(),model:'Hypothetical configuration A',provider:'Illustrative rates only',attempts:'50',accepted:'40',input:'1000000',output:'200000',inrate:'4.4',outrate:'22',notes:'Hypothetical: 8 validation failures, 2 incomplete changes.',minutes:'80',hourly:'30'},b:{...blank(),model:'Hypothetical configuration B',provider:'Illustrative rates only',attempts:'50',accepted:'35',input:'1800000',output:'350000',inrate:'2',outrate:'8',notes:'Hypothetical: 10 validation failures, 5 incomplete changes.',minutes:'120',hourly:'30'},example:true};save();render()};document.getElementById('copy').onclick=async()=>{let d=tasks[task],s=d.brief[lang==='en'?0:1]+'\n\n'+t('Use the same commit and tool access. Record all token usage, failed attempts, retries and human intervention. Acceptance checks: ','Aynı commit ve araç erişimini kullan. Tüm token kullanımını, başarısız denemeleri, tekrarları ve insan müdahalesini kaydet. Kabul kontrolleri: ')+d.checks.map(v=>v[lang==='en'?0:1]).join('; ');try{await navigator.clipboard.writeText(s);document.getElementById('status').textContent=t('Evaluation brief copied.','Değerlendirme metni kopyalandı.')}catch{document.getElementById('status').textContent=t('Copy unavailable; select the brief text.','Kopyalama kullanılamıyor; görev metnini seç.')}};document.getElementById('export').onclick=()=>{let data={task,taskDescription:tasks[task].brief[0],hypothetical:store[task].example,inputs:store[task],calculated:{claude:calculate(store[task].a),codex:calculate(store[task].b)},method:'Totals include all attempts. Prices are user inputs. No model runs occur in this demo.',exportedAt:new Date().toISOString()};let u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='task-cost-study-'+task+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}}
 render();
