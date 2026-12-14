@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A practical Claude Code and Codex comparison: choose a project task, try the same brief, and keep your own review notes. English and Turkish.">
+  <meta name="theme-color" content="#f5f3ed">
+  <title>Claude Code × Codex · A practical comparison</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232c6055'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='monospace' font-size='34' fill='%23fff'%3E%3E_%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="brand" href="./" aria-label="Code compared, home"><span class="brand-mark" aria-hidden="true">&gt;_</span><span>code<span class="brand-light"> / compared</span></span></a>
+    <nav aria-label="Main navigation">
+      <a href="#compare" data-i18n="navCompare">Compare</a>
+      <a href="#trial" data-i18n="navTrial">Try a task</a>
+      <button class="language-button" id="language" type="button" aria-label="Türkçeye geç">TR <span aria-hidden="true">↗</span></button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span><span data-i18n="eyebrow">CLAUDE CODE × CODEX · A CONSULTATION DEMO</span></p>
+        <h1><span data-i18n="heroLine1">Same project.</span><br><span class="serif" data-i18n="heroLine2">A better way to choose.</span></h1>
+        <p class="hero-intro" data-i18n="heroIntro">Start with the work you need to finish. Compare the workflows, try one shared brief, then judge the code you actually get.</p>
+        <div class="hero-actions"><a class="button primary" href="#compare"><span data-i18n="heroCta">Find your starting point</span><span aria-hidden="true">↗</span></a><a class="text-link" href="#method"><span data-i18n="heroSecondary">The 30-minute plan</span><span aria-hidden="true">↓</span></a></div>
+        <p class="fine-print" data-i18n="demoNote">Interactive guide, not a live benchmark. This page does not run either coding agent.</p>
+      </div>
+      <aside class="session-card" id="method" aria-labelledby="sessionTitle">
+        <div class="session-top"><span class="small-label" data-i18n="sessionLabel">A USEFUL CONVERSATION</span><span class="time-pill">30 min</span></div>
+        <h2 id="sessionTitle" data-i18n="sessionTitle">Leave with a next step.</h2>
+        <p class="session-intro" data-i18n="sessionIntro">A focused consultation built around your repo, experience and constraints.</p>
+        <ol class="session-steps">
+          <li><span class="minute">00–05</span><div><h3 data-i18n="step1Title">Understand the project</h3><p data-i18n="step1">What are you building, and what is getting in the way?</p></div></li>
+          <li><span class="minute">05–20</span><div><h3 data-i18n="step2Title">Compare one real task</h3><p data-i18n="step2">Review context, edits, tests and the intervention each run needs.</p></div></li>
+          <li><span class="minute">20–30</span><div><h3 data-i18n="step3Title">Choose the next experiment</h3><p data-i18n="step3">Agree on a starting tool, a useful prompt and a way to check the result.</p></div></li>
+        </ol>
+        <div class="session-bottom"><span class="outline-dot" aria-hidden="true"></span><span data-i18n="sessionBottom">A decision for your project. No universal winner.</span></div>
+      </aside>
+    </section>
+
+    <section class="comparison-section wrap" id="compare" aria-labelledby="compareTitle">
+      <div class="section-heading"><div><p class="eyebrow" data-i18n="section1">01 / START WITH THE TASK</p><h2 id="compareTitle" data-i18n="compareTitle">What are you working on?</h2></div><p class="section-aside" data-i18n="compareAside">Choose a scenario. The brief and review checks change with it.</p></div>
+      <div class="scenario-grid" id="scenarios" role="group" aria-label="Project scenario"></div>
+      <div class="comparison-grid" id="toolCards"></div>
+      <div class="practical-note"><span class="note-symbol" aria-hidden="true">↳</span><p id="scenarioAdvice"></p></div>
+    </section>
+
+    <section class="workflow-section wrap" aria-labelledby="workflowTitle">
+      <div class="section-heading"><div><p class="eyebrow" data-i18n="section2">02 / KNOW WHAT CHANGES</p><h2 id="workflowTitle" data-i18n="workflowTitle">Different controls. Shared responsibilities.</h2></div></div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Workflow comparison">
+        <table><thead><tr><th scope="col" data-i18n="tableArea">In practice</th><th scope="col">Claude Code</th><th scope="col">Codex</th></tr></thead><tbody id="workflowRows"></tbody></table>
+      </div>
+      <p class="table-note" data-i18n="tableNote">These are documented capabilities, not measured performance differences. Availability depends on your version, plan and environment.</p>
+    </section>
+
+    <section class="trial-section wrap" id="trial" aria-labelledby="trialTitle">
+      <div class="section-heading"><div><p class="eyebrow" data-i18n="section3">03 / MAKE IT A FAIR TRIAL</p><h2 id="trialTitle" data-i18n="trialTitle">One brief. Two separate runs.</h2></div><button class="button secondary" id="copyPrompt" type="button"><span data-i18n="copyPrompt">Copy shared brief</span><span aria-hidden="true">⧉</span></button></div>
+      <div class="trial-layout">
+        <article class="prompt-card"><div class="card-heading"><span class="small-label" data-i18n="promptLabel">PASTE INTO EITHER TOOL</span><span class="tag" id="promptScenario"></span></div><pre id="sharedPrompt"></pre><p class="prompt-footnote" data-i18n="promptFootnote">Start both runs from the same commit in separate checkouts. Keep the requirements, available tools and review time comparable.</p></article>
+        <aside class="trial-tips"><h3 data-i18n="tipsTitle">Before you press enter</h3><ol><li data-i18n="tip1">Use a small repo with synthetic data and a working baseline.</li><li data-i18n="tip2">Record the model, tool version, permission settings and any help you give.</li><li data-i18n="tip3">Inspect the diff and test the behavior yourself. A confident summary is not a passing test.</li></ol><div class="tip-bottom"><span aria-hidden="true">↗</span><p data-i18n="tipBottom">Need a cost comparison? Record actual usage and your own review time. Subscription prices alone will not tell you the cost of finishing the task.</p></div></aside>
+      </div>
+    </section>
+
+    <section class="review-section wrap" id="review" aria-labelledby="reviewTitle">
+      <div class="section-heading"><div><p class="eyebrow" data-i18n="section4">04 / KEEP THE EVIDENCE</p><h2 id="reviewTitle" data-i18n="reviewTitle">Your results belong here.</h2></div><span class="local-badge"><span class="status-dot"></span><span id="storageStatus" data-i18n="storageLocal">Saved in this browser only</span></span></div>
+      <p class="review-intro" data-i18n="reviewIntro">After trying the brief, mark each check and add your notes. There are no pre-filled scores. Each scenario keeps its own results.</p>
+      <div class="run-details" id="runDetails"></div>
+      <div class="table-scroll review-table-scroll" tabindex="0" role="region" aria-label="Trial results"><table class="review-table"><thead><tr><th scope="col" data-i18n="reviewCheck">What to check</th><th scope="col">Claude Code</th><th scope="col">Codex</th></tr></thead><tbody id="reviewRows"></tbody></table></div>
+      <div class="review-result" id="reviewResult" role="status" aria-live="polite"></div>
+      <div class="review-actions"><button class="button primary" id="exportNotes" type="button"><span data-i18n="exportNotes">Download trial notes</span><span aria-hidden="true">↓</span></button><button class="button quiet" id="resetNotes" type="button" data-i18n="resetNotes">Clear this scenario</button><p data-i18n="privacyNote">Notes stay on your device. Avoid entering passwords or private project data.</p></div>
+    </section>
+
+    <section class="closing-section wrap">
+      <div><p class="eyebrow" data-i18n="closingEyebrow">THE POINT OF THE COMPARISON</p><h2 data-i18n="closingTitle">Choose the workflow you can trust and maintain.</h2></div><p data-i18n="closingText">Both tools can help you build. The useful question is how much correct, reviewable work each one gets done in your project—and how much help it needs along the way.</p>
+    </section>
+
+    <footer class="site-footer wrap">
+      <div class="footer-top"><div><a class="footer-author" href="https://github.com/ahmetgkc01" target="_blank" rel="noopener noreferrer">Ahmet Gökçe <span aria-hidden="true">↗</span></a><p data-i18n="footerAuthor">Python · AI applications · full-stack development</p></div><div class="footer-method"><p class="small-label" data-i18n="sourceTitle">OFFICIAL READING</p><div class="source-links"><a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener noreferrer">Claude Code <span aria-hidden="true">↗</span></a><a href="https://code.claude.com/docs/en/permissions" target="_blank" rel="noopener noreferrer" data-i18n="claudePermissions">Claude permissions ↗</a><a href="https://developers.openai.com/codex/cli" target="_blank" rel="noopener noreferrer">Codex CLI <span aria-hidden="true">↗</span></a><a href="https://developers.openai.com/codex/guides/agents-md" target="_blank" rel="noopener noreferrer">AGENTS.md <span aria-hidden="true">↗</span></a><a href="https://developers.openai.com/codex/agent-approvals-security" target="_blank" rel="noopener noreferrer" data-i18n="codexControls">Codex controls ↗</a></div></div></div>
+      <div class="footer-bottom"><span data-i18n="footerNote">Independent portfolio demo. Not affiliated with Anthropic or OpenAI.</span><span data-i18n="verified">Documentation checked 15 December 2026.</span></div>
+    </footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="wrap">Enable JavaScript to use the scenario comparison, language switch and trial notebook. This page does not call AI services.</p></noscript>
+</body>
+</html>
