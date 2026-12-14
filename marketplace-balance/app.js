@@ -37,6 +37,24 @@ function render() {
   $('country').options[1].textContent=text('Market B · 15% conversion');
   $('country').disabled=scenario!=='country';
   ['price','length','conversion'].forEach(id=>$(id).disabled=scenario==='fixed');
+  const controlNote = document.querySelector('.rule-box');
+  controlNote.id = 'control-note';
+  controlNote.textContent = text(scenario === 'fixed'
+    ? 'Only partner share is adjustable here. Price is contract-fixed; conversion and length are held constant for this scenario.'
+    : controlNote.dataset.en);
+  ['price','conversion','length'].forEach(id => {
+    if (scenario === 'fixed') $(id).setAttribute('aria-describedby', 'control-note');
+    else $(id).removeAttribute('aria-describedby');
+  });
+  let limits = $('decision-limits');
+  if (!limits) {
+    limits = document.createElement('p');
+    limits.id = 'decision-limits';
+    limits.className = 'decision-limits';
+    $('apply').before(limits);
+  }
+  limits.hidden = scenario !== 'fixed';
+  limits.textContent = text('Limits: minimum margin 50% · automatic share 20–35% · above 35% requires approval.');
   $('share-value').textContent=$('share').value+'%';
   $('conversion-value').textContent=$('conversion').value+'%';
   $('length-value').textContent=$('length').value+' min';
