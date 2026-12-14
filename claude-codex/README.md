@@ -1,22 +1,19 @@
-# Task / Cost Lab — Claude Code × Codex
+# Claude Code × Codex — visual comparison
 
 English: https://ahmetgkc01.github.io/yayin-vitrini/claude-codex/
 Turkish: https://ahmetgkc01.github.io/yayin-vitrini/claude-codex/?lang=tr
 
-A task-based evaluation workbench for studying strengths, weaknesses, acceptance
-rates and cost per accepted result. Four task categories have shared briefs,
-acceptance checks, failure modes and research questions. The calculator includes
-uncached input, output, cache reads, other charges, failed attempts and human review.
-A user-defined quality floor gates the conditional comparison.
+A short, read-only presentation using two reference visuals. No forms,
+calculators, scoring, stored notes, examples to load, or agent execution.
+The only optional interaction is switching language. Both visuals are visible
+on initial render, with short explanations of token spend and benchmark limits.
 
-No model is executed. Optional worked-example data is explicitly hypothetical.
-All prices are user inputs. The 30-row translated pricing snapshot preserves the
-supplied image's unverified names, prices, estimates and rounded ratios. Its token
-volume assumptions are unavailable; do not treat it as current provider pricing.
+The first asset is the supplied pricing image. The second is a capture of the
+source article corresponding to the supplied benchmark screenshot:
+https://danluu.com/exercise-7/
 
-References: user-provided model-cost image, and a capture of the benchmark article
-at https://danluu.com/exercise-7/ corresponding to the second supplied visual.
-The external leaderboard is not represented as a result of this demo.
+No prices, benchmark results or relative Claude/Codex performance are claimed
+as independently verified. The main principle is to justify additional spend
+with useful quality or workload improvements when outcomes are comparable.
 
-The page has no external runtime dependencies or model API calls. Study inputs
-are stored in localStorage and can be exported as JSON. Do not enter secrets.
+Canonical generator: ../claude-codex-application/simplify.py in the local workspace.
