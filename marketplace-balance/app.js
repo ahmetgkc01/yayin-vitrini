@@ -1,9 +1,101 @@
-let lang='en',scenario='country',logs=[];
-const $=id=>document.getElementById(id),t=(en,tr)=>lang==='en'?en:tr;
-const cases={country:{price:3,share:20,conversion:40,length:10,threshold:.03,title:['One study. Different market economics.','Tek çalışma. Farklı pazar koşulları.'],desc:['Compare two illustrative countries in a recurring study. Each needs its own feasibility check.','Tekrarlayan bir çalışmada iki temsili ülkeyi karşılaştır. Her ülkenin ekonomik uygunluğunu ayrı değerlendir.']},weekly:{price:3,share:20,conversion:40,length:10,threshold:.03,title:['Spot a weekly shortfall early.','Haftalık açığı erkenden fark et.'],desc:['150 of 1,000 completes after two of seven days. Check economics separately from progress.','Yedi günün ikisinde 1.000 hedefin 150’si tamamlandı. Ekonomiyi ve ilerlemeyi ayrı değerlendir.']},fixed:{price:3,share:20,conversion:40,length:10,threshold:.05,title:['A fixed price meets peak-season supply.','Sabit fiyat, yoğun sezon arzıyla karşılaşır.'],desc:['The client price is locked. Partners now require 5¢ per minute; share remains the available commercial lever.','Müşteri fiyatı sabit. Partnerler artık dakikada 5¢ istiyor; kullanılabilir ticari araç partner payı.']}};
-function values(){return{p:Number($('price').value),s:Number($('share').value)/100,c:Number($('conversion').value)/100,l:Number($('length').value),e:cases[scenario].threshold}}
-function economics(v){const payment=v.e*v.l/v.c;return{earn:v.c*v.s*v.p/v.l,margin:1-v.s,floor:payment/.5,required:payment/v.p,valid:Number.isFinite(v.p)&&v.p>0}}
-function render(){document.documentElement.lang=lang;document.querySelectorAll('[data-en]').forEach(el=>el.innerHTML=el.dataset[lang]);$('language').textContent=t('Türkçe','English');document.querySelectorAll('[data-case]').forEach(el=>{el.textContent={country:t('01 · Multi-country','01 · Çok ülkeli'),weekly:t('02 · Weekly recovery','02 · Haftalık toparlama'),fixed:t('03 · Fixed-price client','03 · Sabit fiyatlı müşteri')}[el.dataset.case];el.classList.toggle('active',el.dataset.case===scenario)});const info=cases[scenario];$('case-title').textContent=info.title[lang==='en'?0:1];$('case-desc').textContent=info.desc[lang==='en'?0:1];$('country').disabled=scenario!=='country';$('price').disabled=scenario==='fixed';$('length').disabled=scenario==='fixed';$('conversion').disabled=scenario==='fixed';$('share-value').textContent=$('share').value+'%';$('conversion-value').textContent=$('conversion').value+'%';$('length-value').textContent=$('length').value+t(' min',' dk');const v=values(),m=economics(v);$('earnings').textContent=m.valid?(m.earn*100).toFixed(2)+'¢/min':'—';$('margin').textContent=(m.margin*100).toFixed(0)+'%';$('floor').textContent='$'+m.floor.toFixed(2);$('threshold').textContent=t('Required: ','Gereken: ')+(v.e*100).toFixed(0)+'¢/min';$('ratio').textContent=m.valid?Math.round(m.earn/v.e*100)+'%':'—';$('meter-fill').style.width=m.valid?Math.min(100,m.earn/v.e*100)+'%':'0%';const blocked=!m.valid||m.margin<.5-1e-8||m.required>.5+1e-8,below=m.earn+1e-8<v.e;const status=$('status');status.className=blocked?'block':below?'warn':'';status.textContent=blocked?t('POLICY BLOCK · No compliant action','KURAL ENGELİ · Uygun işlem yok'):below?t('EARNINGS GAP · Delivery remains uncertain','KAZANÇ AÇIĞI · Teslimat belirsiz'):t('ECONOMICALLY FEASIBLE · Capacity unverified','EKONOMİK OLARAK UYGUN · Kapasite doğrulanmadı');$('explanation').textContent=t(`Conversion × share × price ÷ length = partner earnings. Required share: ${(m.required*100).toFixed(1)}%. The margin floor permits at most 50%.`,`Dönüşüm × pay × fiyat ÷ süre = partner kazancı. Gereken pay: %${(m.required*100).toFixed(1)}. Marj sınırı en fazla %50 paya izin verir.`);const target=Math.max(.2,Math.ceil((m.required-1e-10)*100)/100);let action='review';if(!blocked&&below)action=target<=.35?'apply':'approve';$('apply').dataset.action=action;$('apply').disabled=!m.valid;$('apply').textContent=action==='apply'?t('Simulate permitted share change','İzinli pay değişimini simüle et'):action==='approve'?t('Record approval request','Onay talebini kaydet'):t('Record review decision','İnceleme kararını kaydet');$('recommendation').textContent=blocked?t('Escalate the constraints.','Kısıtları insan incelemesine ilet.'):below?t(`Consider a ${Math.round(target*100)}% partner share.`,`%${Math.round(target*100)} partner payını değerlendir.`):t('Check source capacity before allocating.','Dağıtımdan önce kaynak kapasitesini kontrol et.');$('action-note').textContent=blocked?t('Do not override the margin floor. Review price, targeting or interview length where contracts allow.','Marj sınırını aşma. Sözleşmenin izin verdiği yerde fiyat, hedefleme veya süreyi değerlendir.'):action==='approve'?t('Outside the automatic range. A person must approve; this demo only records the request.','Otomatik aralık dışında. İnsan onayı gerekir; demo yalnızca talebi kaydeder.'):action==='apply'?t('Inside the illustrative automatic range. This changes only the local slider, not actual partner supply.','Temsili otomatik aralık içinde. Yalnızca yerel kontrol değişir; gerçek partner arzı değişmez.'):t('An earnings threshold does not establish capacity, quality or fill probability.','Kazanç eşiği; kapasite, kalite veya dolum olasılığını kanıtlamaz.');$('progress-card').innerHTML=scenario==='weekly'?'<div class="progress">'+t('Pacing check: 15% complete in 2/7 days → 52.5% at deadline if the current pace continues. Required daily pace for the remaining five days: 170 completes. This is linear arithmetic, not an AI forecast.','İlerleme: 2/7 günde %15 → aynı hızla son tarihte %52,5. Kalan beş günde günlük 170 tamamlanma gerekli. Bu doğrusal hesap, AI tahmini değildir.')+'</div>':'';renderLogs()}
-function renderLogs(){const box=$('audit');box.replaceChildren();if(!logs.length){const p=document.createElement('p');p.className='empty';p.textContent=t('No decisions recorded yet.','Henüz karar kaydı yok.');box.append(p);return}logs.slice().reverse().forEach(log=>{const row=document.createElement('div');row.className='audit-row';const title=document.createElement('b');title.textContent=log.time+' · '+(log.kind==='apply'?t('Simulated change','Simüle edilen değişiklik'):log.kind==='approve'?t('Approval requested — no change','Onay istendi — değişiklik yok'):t('Review recorded — no change','İnceleme kaydı — değişiklik yok'));const detail=document.createElement('small');detail.textContent=t(`${log.case}: share ${log.before}% → ${log.after}%. Incremental partner cost per complete: $${log.cost.toFixed(2)}. Margin change: ${log.delta.toFixed(0)} percentage points. Reason: ${log.reason[0]}`,`${log.case}: pay %${log.before} → %${log.after}. Tamamlanma başına ek partner maliyeti: $${log.cost.toFixed(2)}. Marj değişimi: ${log.delta.toFixed(0)} yüzde puan. Gerekçe: ${log.reason[1]}`);row.append(title,detail);box.append(row)})}
-function reset(){const c=cases[scenario];for(const k of ['price','share','conversion','length'])$(k).value=c[k];$('country').value='standard';render()}
-document.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>{scenario=b.dataset.case;reset()});['price','share','conversion','length'].forEach(id=>$(id).oninput=render);$('country').onchange=()=>{$('conversion').value=$('country').value==='hard'?15:40;render()};$('reset').onclick=reset;$('language').onclick=()=>{lang=lang==='en'?'tr':'en';render()};$('apply').onclick=()=>{const v=values(),m=economics(v),kind=$('apply').dataset.action,before=v.s*100,after=kind==='apply'?Math.max(20,Math.ceil((m.required-1e-10)*100)):before;logs.push({time:new Date().toLocaleTimeString('en-GB'),case:scenario,kind,before,after,cost:v.p*(after-before)/100,delta:before-after,reason:kind==='apply'?['Meet the earnings threshold within policy.','Kural içinde kazanç eşiğini sağlamak.']:kind==='approve'?['Required share exceeds the automatic range.','Gereken pay otomatik aralığı aşıyor.']:['Validate economics and available capacity before committing supply.','Arz taahhüdünden önce ekonomi ve kapasiteyi doğrulamak.']});if(kind==='apply')$('share').value=after;render()};reset();
+let lang = 'en', scenario = 'country';
+const logs = [];
+const $ = id => document.getElementById(id);
+const cases = {
+  country: { price:3, share:20, conversion:40, length:10, threshold:.03,
+    title:'One study. Different market economics.',
+    desc:'Compare two illustrative countries in a recurring study. Each needs its own feasibility check.' },
+  weekly: { price:3, share:20, conversion:40, length:10, threshold:.03,
+    title:'Spot a weekly shortfall early.',
+    desc:'150 of 1,000 completes after two of seven days. Check economics separately from progress.' },
+  fixed: { price:3, share:20, conversion:40, length:10, threshold:.05,
+    title:'A fixed price meets peak-season supply.',
+    desc:'The client price is locked. Partners now require 5¢ per minute; share remains the available commercial lever.' }
+};
+const caseNames = {country:'01 · Multi-country', weekly:'02 · Weekly recovery', fixed:'03 · Fixed-price client'};
+function values() {
+  return {p:Number($('price').value), s:Number($('share').value)/100,
+    c:Number($('conversion').value)/100, l:Number($('length').value), e:cases[scenario].threshold};
+}
+function economics(v) {
+  const payment=v.e*v.l/v.c;
+  return {earn:v.c*v.s*v.p/v.l, margin:1-v.s, floor:payment/.5,
+    required:payment/v.p, valid:Number.isFinite(v.p)&&v.p>0};
+}
+function render() {
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-en]').forEach(el=>el.innerHTML=text(el.dataset.en));
+  document.querySelector('.cases').setAttribute('aria-label',text('Scenarios'));
+  document.querySelectorAll('[data-case]').forEach(el=>{
+    el.textContent=text(caseNames[el.dataset.case]);
+    el.classList.toggle('active',el.dataset.case===scenario);
+    el.setAttribute('aria-pressed',String(el.dataset.case===scenario));
+  });
+  $('case-title').textContent=text(cases[scenario].title);
+  $('case-desc').textContent=text(cases[scenario].desc);
+  $('country').options[0].textContent=text('Market A · 40% conversion');
+  $('country').options[1].textContent=text('Market B · 15% conversion');
+  $('country').disabled=scenario!=='country';
+  ['price','length','conversion'].forEach(id=>$(id).disabled=scenario==='fixed');
+  $('share-value').textContent=$('share').value+'%';
+  $('conversion-value').textContent=$('conversion').value+'%';
+  $('length-value').textContent=$('length').value+' min';
+  const v=values(),m=economics(v);
+  $('earnings').textContent=m.valid?(m.earn*100).toFixed(2)+'¢/min':'—';
+  $('margin').textContent=(m.margin*100).toFixed(0)+'%';
+  $('floor').textContent='$'+m.floor.toFixed(2);
+  $('threshold').textContent=text('Required: {n}¢/min',{n:(v.e*100).toFixed(0)});
+  $('ratio').textContent=m.valid?Math.round(m.earn/v.e*100)+'%':'—';
+  $('meter-fill').style.width=m.valid?Math.min(100,m.earn/v.e*100)+'%':'0%';
+  const blocked=!m.valid||m.margin<.5-1e-8||m.required>.5+1e-8,below=m.earn+1e-8<v.e;
+  $('status').className=blocked?'block':below?'warn':'';
+  $('status').textContent=text(blocked?'POLICY BLOCK · No compliant action':below?
+    'EARNINGS GAP · Delivery remains uncertain':'ECONOMICALLY FEASIBLE · Capacity unverified');
+  $('explanation').textContent=text('Conversion × share × price ÷ length = partner earnings. Required share: {n}%. The margin floor permits at most 50%.',{n:(m.required*100).toFixed(1)});
+  const target=Math.max(.2,Math.ceil((m.required-1e-10)*100)/100);
+  const action=!blocked&&below?(target<=.35?'apply':'approve'):'review';
+  $('apply').dataset.action=action;$('apply').disabled=!m.valid;
+  $('apply').textContent=text(action==='apply'?'Simulate permitted share change':
+    action==='approve'?'Record approval request':'Record review decision');
+  $('recommendation').textContent=text(blocked?'Escalate the constraints.':below?
+    'Consider a {n}% partner share.':'Check source capacity before allocating.',{n:Math.round(target*100)});
+  $('action-note').textContent=text(blocked?'Do not override the margin floor. Review price, targeting or interview length where contracts allow.':
+    action==='approve'?'Outside the automatic range. A person must approve; this demo only records the request.':
+    action==='apply'?'Inside the illustrative automatic range. This changes only the local slider, not actual partner supply.':
+    'An earnings threshold does not establish capacity, quality or fill probability.');
+  $('progress-card').replaceChildren();
+  if(scenario==='weekly') {
+    const p=document.createElement('div');p.className='progress';
+    p.textContent=text('Pacing check: 15% complete in 2/7 days → 52.5% at deadline if the current pace continues. Required daily pace for the remaining five days: 170 completes. This is linear arithmetic, not an AI forecast.');
+    $('progress-card').append(p);
+  }
+  renderLogs();
+}
+function renderLogs() {
+  const box=$('audit');box.replaceChildren();
+  if(!logs.length) {const p=document.createElement('p');p.className='empty';p.textContent=text('No decisions recorded yet.');box.append(p);return;}
+  logs.slice().reverse().forEach(log=>{
+    const row=document.createElement('div');row.className='audit-row';const title=document.createElement('b');
+    title.textContent=log.time+' · '+text(log.kind==='apply'?'Simulated change':
+      log.kind==='approve'?'Approval requested — no change':'Review recorded — no change');
+    const detail=document.createElement('small');
+    detail.textContent=text('{case}: share {before}% → {after}%. Incremental partner cost per complete: ${cost}. Margin change: {delta} percentage points. Reason: {reason}',{
+      case:text(caseNames[log.case]),before:log.before,after:log.after,cost:log.cost.toFixed(2),delta:log.delta.toFixed(0),reason:text(log.reason)
+    });row.append(title,detail);box.append(row);
+  });
+}
+function reset() {for(const k of ['price','share','conversion','length'])$(k).value=cases[scenario][k];$('country').value='standard';render();}
+document.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>{scenario=b.dataset.case;reset();});
+['price','share','conversion','length'].forEach(id=>$(id).oninput=render);
+$('country').onchange=()=>{$('conversion').value=$('country').value==='hard'?15:40;render();};
+$('reset').onclick=reset;
+$('language').onchange=()=>{lang=$('language').value;render();};
+$('apply').onclick=()=>{
+  const v=values(),m=economics(v),kind=$('apply').dataset.action,before=v.s*100;
+  const after=kind==='apply'?Math.max(20,Math.ceil((m.required-1e-10)*100)):before;
+  logs.push({time:new Date().toLocaleTimeString('en-GB'),case:scenario,kind,before,after,cost:v.p*(after-before)/100,delta:before-after,
+    reason:kind==='apply'?'Meet the earnings threshold within policy.':kind==='approve'?'Required share exceeds the automatic range.':
+      'Validate economics and available capacity before committing supply.'});
+  if(kind==='apply')$('share').value=after;render();
+};
+reset();
