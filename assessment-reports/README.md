@@ -12,6 +12,7 @@ Browser-only example with weighted scoring, versioned report snapshots, PDF file
 4. Download a PDF. `sample-report.pdf` is a real output from the same writer, validated using pypdf.
 5. Submit a fictional recommendation. Pending drafts are excluded from reports until approved. Existing snapshots keep their prior source.
 6. In Access example, compare dates before and after six months and twelve months.
+7. In Access example, try a simulated confirmed payment and replay it. The same event or a second event for an already fulfilled order cannot grant extra credits. An unverified example event is rejected. This is local illustrative logic, not a provider sandbox or a real signature check.
 
 ## Boundaries
 
