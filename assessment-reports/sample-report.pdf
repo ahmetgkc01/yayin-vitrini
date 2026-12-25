@@ -1,0 +1,77 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [4 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 1921 >>
+stream
+BT /F1 10 Tf 14 TL 45 795 Td
+(Team Capability Review) Tj
+T* (Report R-001 | Generated 2026-12-25T18:46:22.293Z) Tj
+T* (Scoring rules v1) Tj
+T* (Overall index: 57.5 / 100 \(Developing\)) Tj
+T* () Tj
+T* (SAVED ANSWERS AND SCORES) Tj
+T* (Direction: 100.0 / 100 | Weight 40%) Tj
+T* (Our team has clear priorities. Answer: 5 / 5) Tj
+T* (Each goal has an accountable owner. Answer: 5 / 5) Tj
+T* (Delivery: 50.0 / 100 | Weight 35%) Tj
+T* (We review progress at an agreed interval. Answer: 3 / 5) Tj
+T* (We address obstacles before they delay work. Answer: 3 / 5) Tj
+T* (Learning: 0.0 / 100 | Weight 25%) Tj
+T* (We record lessons after completing work. Answer: 1 / 5) Tj
+T* (We use those lessons to improve our next project. Answer: 1 / 5) Tj
+T* () Tj
+T* (CUSTOMER RESPONSE) Tj
+T* (We want clearer ownership and a regular review of our progress.) Tj
+T* () Tj
+T* (RECOMMENDATIONS \(SAVED SNAPSHOT\)) Tj
+T* (Direction: Established) Tj
+T* (Choose one priority for the next two weeks. Assign an owner and write down what) Tj
+T* (completion means.) Tj
+T* (Source: KB-001 v1) Tj
+T* () Tj
+T* (Delivery: Developing) Tj
+T* (Hold a short weekly progress review. Record one obstacle, its owner and the next action.) Tj
+T* (Source: KB-002 v1) Tj
+T* () Tj
+T* (Learning: Foundation) Tj
+T* (After the next project, record one lesson and test one change in the following cycle.) Tj
+T* (Source: KB-003 v1) Tj
+T* () Tj
+T* (METHOD) Tj
+T* (Section score = \(average answer - 1\) / 4 * 100.) Tj
+T* (Overall index = sum\(section score * weight\) / sum\(weights\).) Tj
+T* (Bands: <40 Foundation; 40 to <70 Developing; 70 to 100 Established.) Tj
+T* () Tj
+T* (ILLUSTRATIVE DEMO) Tj
+T* (Recommendations use sample rules, not live AI.) Tj
+T* (Not a validated diagnostic instrument.) Tj
+T* (Original snapshots remain unchanged after later rule edits.) Tj
+T* (PDF uses a basic Latin font; unsupported characters are transliterated.) Tj
+T* (Page 1 of 1) Tj
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000185 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+2284
+%%EOF
