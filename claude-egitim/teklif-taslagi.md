@@ -10,7 +10,7 @@ Tek eğitim için tek seferlik satın alma. Üye kaydı, giriş, şifre yenileme
 
 ## Ücret ve takvim
 
-Ücret henüz netleştirilmedi. Eğitim üretimi ve ek platform ayrı ücretlendirilir. Talep edilen toplam teslim süresi 5 haftadır: ilk 4 haftada yaklaşık bir ay içinde içerik üretimi, kayıt, kurgu, seçilirse platform geliştirme ve revizyonlar tamamlanır. Son 1 hafta ödeme ve servis hesaplarının bağlanması, ödeme ve erişim testleri ile yayına alma için ayrılır. Takvim kapsam onayı ve gerekli materyallerin sağlanmasıyla başlar. Müşteriden beklenen bilgi, belge, hesap veya harici hesap onaylarında gecikme olursa takvime yansıtılır.
+Video eğitim seti: 20.000 TL. İsteğe bağlı üyelik ve ödeme sitesi: 30.000 TL. İki paket birlikte toplam: 50.000 TL. Üyelik sitesi hazır bir eğitim altyapısı üzerinde kurulur. Paketler ayrı ayrı satın alınabilir. Talep edilen toplam teslim süresi 5 haftadır: ilk 4 haftada yaklaşık bir ay içinde içerik üretimi, kayıt, kurgu, seçilirse platform geliştirme ve revizyonlar tamamlanır. Son 1 hafta ödeme ve servis hesaplarının bağlanması, ödeme ve erişim testleri ile yayına alma için ayrılır. Takvim kapsam onayı ve gerekli materyallerin sağlanmasıyla başlar. Müşteriden beklenen bilgi, belge, hesap veya harici hesap onaylarında gecikme olursa takvime yansıtılır.
 
 ## Müşteriye ait giderler
 
